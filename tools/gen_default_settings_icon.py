@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-OUT = Path(__file__).resolve().parent.parent / "spiffs" / "default-settings.jpg"
+OUT = Path(__file__).resolve().parent.parent / "spiffs_plain" / "default-settings.jpg"
 
 BG = (38, 38, 40)
 COPPER = (196, 102, 58)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check spiffs/timezone.txt against the IANA time zone database.
+"""Check spiffs_plain/timezone.txt against the IANA time zone database.
 
 Each table string is evaluated the way the firmware's libc does it (a model of
 picolibc 1.8.10 tzset, localtime_r and __tzcalc_limits), then compared with IANA
@@ -11,7 +11,7 @@ or names an unknown zone. Names without an area (US/Pacific, GB) are not require
 The default horizon gives a release cycle's notice of the next rule change.
 
     python -m pip install -U tzdata     # the IANA data; update it before each run
-    python tools/check_timezones.py [--days 180] [--table spiffs/timezone.txt]
+    python tools/check_timezones.py [--days 180] [--table spiffs_plain/timezone.txt]
 """
 import argparse
 import calendar
@@ -30,7 +30,7 @@ except ImportError:
 
 UTC = dt.timezone.utc
 DAY = 86400
-DEFAULT_TABLE = pathlib.Path(__file__).resolve().parent.parent / "spiffs" / "timezone.txt"
+DEFAULT_TABLE = pathlib.Path(__file__).resolve().parent.parent / "spiffs_plain" / "timezone.txt"
 AREAS = {"Africa", "America", "Antarctica", "Arctic", "Asia", "Atlantic", "Australia", "Europe", "Indian", "Pacific"}
 MONTH_DAYS = [[31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
               [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]]

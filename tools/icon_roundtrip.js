@@ -7,7 +7,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.resolve(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'spiffs/js/screen-editor.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'spiffs_plain/js/screen-editor.js'), 'utf8');
 const noop = () => {};
 const sb = { window: {}, document: new Proxy({}, { get: () => noop }), navigator: { language: 'en' },
   console, translations: { en: {} }, currentLanguage: 'en', sectionLoaders: {}, TextEncoder, TextDecoder };
@@ -19,7 +19,7 @@ const mode = process.argv[2];
 const file = process.argv[3];
 
 if (mode === 'encode') {
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'spiffs/default.layout'), 'utf8'));
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'spiffs_plain/default.layout'), 'utf8'));
   sb.DATA = data;
   const u8 = vm.runInContext(
     `const lay = prepareScreenLayout(DATA);

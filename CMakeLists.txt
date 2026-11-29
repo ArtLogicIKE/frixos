@@ -56,7 +56,12 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 idf_build_set_property(COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/main/lv_assert" APPEND)
 project(frixos)
 # LittleFS since fw 70 (was spiffs_create_partition_image); same partition,
-# factory images are now LittleFS-formatted.
-littlefs_create_partition_image(spiffs ./spiffs FLASH_IN_PROJECT)
+# factory images are now LittleFS-formatted. Edit spiffs_plain/; every build regenerates
+# spiffs/ from it with web files gzipped, as OTA ships them (uncompressed it doesn't fit).
+add_custom_target(compress_spiffs ALL
+    COMMAND ${PYTHON} ${CMAKE_SOURCE_DIR}/tools/compress_spiffs.py
+            ${CMAKE_SOURCE_DIR}/spiffs_plain ${CMAKE_SOURCE_DIR}/spiffs
+    VERBATIM)
+littlefs_create_partition_image(spiffs ./spiffs FLASH_IN_PROJECT DEPENDS compress_spiffs)
 
 # Remove the idf_component_register call from here - it belongs only in component directories

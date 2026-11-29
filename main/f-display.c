@@ -148,11 +148,24 @@ lv_obj_t *label_digit = NULL;
 lv_obj_t *label_digit_aux = NULL;
 static lv_obj_t *label_degree = NULL;
 static lv_obj_t *label_degree_aux = NULL;
+/** Degree unit glyph (°C or °F from the digit strip) shown after a weather temperature. */
+static lv_obj_t *img_unit = NULL;
+static lv_obj_t *img_unit_aux = NULL;
 
 // Define digit width & height (adjust based on actual sprite sheet)
 #define DIGIT_WIDTH 18          // Width of each digit in the sprite sheet
 #define DIGIT_HEIGHT 36         // Height of each digit
 #define SPRITE_SHEET_COLUMNS 10 // Number of digits in the sprite sheet
+/** Minus sign: an 11th glyph after the 9 in the strip. A 10-glyph strip has nothing there,
+ *  so the slot just stays empty. */
+#define DIGIT_MINUS 10
+/** Degree units after the minus: °C and °F glyphs (ring on top, letter below). A strip
+ *  narrower than DIGIT_UNIT_GLYPHS glyphs keeps the white text degree sign instead. */
+#define DIGIT_DEG_C 11
+#define DIGIT_DEG_F 12
+#define DIGIT_UNIT_GLYPHS 13
+/** Largest whole part shown with one decimal when negative (the minus needs digit[0]). */
+#define VALUE_MAX_WHOLE_NEG 99
 /** Free pixels between decimal dot and adjacent digit glyphs (mmol/L glucose display). */
 #define MMOL_DECIMAL_SIDE_GAP_PX 1
 /** If LVGL has not laid out the dot image yet, assume this width (typical theme dot). */
@@ -1827,6 +1840,10 @@ void startup_display(void)
   lv_obj_set_style_text_color(label_degree_aux, lv_color_hex(0xFFFFFF), 0);
   lv_obj_set_style_text_font(label_degree_aux, &frixos_11, 0);
   lv_obj_add_flag(label_degree_aux, LV_OBJ_FLAG_HIDDEN);
+  img_unit = lv_image_create(lv_scr_act());
+  lv_obj_add_flag(img_unit, LV_OBJ_FLAG_HIDDEN);
+  img_unit_aux = lv_image_create(lv_scr_act());
+  lv_obj_add_flag(img_unit_aux, LV_OBJ_FLAG_HIDDEN);
   for (int i = 0; i < 4; i++)
   {
     digit_objs[i] = lv_image_create(lv_scr_act());
@@ -2230,11 +2247,33 @@ static void fill_integer_digits(digit_display_t *out, int value)
   }
 }
 
+/* Put a minus in the blank slot just left of the first digit. Callers leave that slot
+ * free for negative values. */
+static void prepend_minus(digit_display_t *out)
+{
+  int first = 0;
+  while (first < NUM_DIGITS - 1 && out->digit[first] < 0)
+    first++;
+  if (first > 0)
+    out->digit[first - 1] = DIGIT_MINUS;
+}
+
+/* True when every shown digit is 0, so a rounded-to-zero negative value gets no minus. */
+static bool digits_all_zero(const digit_display_t *out)
+{
+  for (int i = 0; i < NUM_DIGITS; i++)
+    if (out->digit[i] > 0)
+      return false;
+  return true;
+}
+
 static void fill_weather_digits(digit_display_t *out)
 {
   double display_temp = eeprom_fahrenheit ? ((weather_temp * 9.0 / 5.0) + 32.0) : weather_temp;
   int temp_val = (int)round(display_temp < 0 ? -display_temp : display_temp);
   fill_integer_digits(out, temp_val);
+  if (display_temp < 0 && !digits_all_zero(out))
+    prepend_minus(out);
 }
 
 /* Split an HA state string into rounded integer and tenths parts. Returns true when the
@@ -2248,11 +2287,13 @@ static bool ha_value_parts(const char *s, int decimals, int *int_part, int *tent
   if (!s)
     return false;
 
-  double v = fabs(atof(s));
+  const double raw = atof(s);
+  double v = fabs(raw);
   if (v > VALUE_PARSE_CAP)
     v = VALUE_PARSE_CAP;
   const int tenths = (int)round(v * TENTHS_PER_UNIT);
-  if (decimals >= 1 && tenths / TENTHS_PER_UNIT <= VALUE_MAX_WHOLE)
+  const int max_whole = raw < 0 ? VALUE_MAX_WHOLE_NEG : VALUE_MAX_WHOLE;
+  if (decimals >= 1 && tenths / TENTHS_PER_UNIT <= max_whole)
   {
     *int_part = tenths / TENTHS_PER_UNIT;
     *tenth = tenths % TENTHS_PER_UNIT;
@@ -2265,9 +2306,12 @@ static bool ha_value_parts(const char *s, int decimals, int *int_part, int *tent
 static void fill_ha_digits(digit_display_t *out, const char *ha_val, int decimals)
 {
   int ip, tenth;
+  const bool negative = ha_val && atof(ha_val) < 0;
   if (!ha_value_parts(ha_val, decimals, &ip, &tenth))
   {
     fill_integer_digits(out, ip);
+    if (negative && !digits_all_zero(out))
+      prepend_minus(out);
     return;
   }
 
@@ -2293,11 +2337,13 @@ static void fill_ha_digits(digit_display_t *out, const char *ha_val, int decimal
     out->digit[2] = ip;
   }
   out->digit[3] = tenth;
+  if (negative && !digits_all_zero(out))
+    prepend_minus(out);
 }
 
 static void set_digit_sprite(lv_obj_t *objs[NUM_DIGITS], int position, int digit)
 {
-  if (digit < -1 || digit > 9)
+  if (digit < -1 || digit > DIGIT_MINUS)
     return;
   if (lv_image_get_offset_x(objs[position]) != -digit * DIGIT_WIDTH)
     lv_image_set_offset_x(objs[position], -digit * DIGIT_WIDTH);
@@ -2370,7 +2416,8 @@ static void align_glucose_digits(lv_obj_t *objs[NUM_DIGITS], lv_obj_t *dot_objs[
  * layout. */
 static void align_value_with_label_digits(lv_obj_t *objs[NUM_DIGITS], lv_obj_t *dot_objs[2],
                                           int ox, int y, const digit_display_t *dd,
-                                          const char *unit, lv_obj_t *unit_label)
+                                          const char *unit, lv_obj_t *unit_label,
+                                          lv_obj_t *unit_img)
 {
   int first = 0; /* index of first significant digit (digit[3] is never blank) */
   while (first < NUM_DIGITS - 1 && dd->digit[first] < 0)
@@ -2398,6 +2445,8 @@ static void align_value_with_label_digits(lv_obj_t *objs[NUM_DIGITS], lv_obj_t *
     lv_obj_update_layout(unit_label);
     unit_w = 1 + lv_obj_get_width(unit_label);
   }
+  if (unit_img)
+    unit_w += DIGIT_WIDTH;
 
   int content_w = n_sig * DIGIT_WIDTH + dec_extra + unit_w;
   int start = (TIME_SLOT_RIGHT_PX - content_w) / 2;
@@ -2439,6 +2488,15 @@ static void align_value_with_label_digits(lv_obj_t *objs[NUM_DIGITS], lv_obj_t *
       show_object(unit_label, false);
     }
   }
+  if (unit_img)
+    lv_obj_align(unit_img, LV_ALIGN_TOP_LEFT, x0 + n_sig * DIGIT_WIDTH + dec_extra, y);
+}
+
+/* The group's degree glyph image, or NULL when its strip has no °C/°F glyphs (an older or
+ * user font), in which case the text degree sign is used. */
+static lv_obj_t *degree_glyph(lv_obj_t *digits[NUM_DIGITS], lv_obj_t *unit_img)
+{
+  return lv_image_get_src_width(digits[0]) >= DIGIT_UNIT_GLYPHS * DIGIT_WIDTH ? unit_img : NULL;
 }
 
 static void render_digit_group(lv_obj_t *objs[NUM_DIGITS], const digit_display_t *dd)
@@ -2462,6 +2520,7 @@ static void update_cgm_dots_visibility(lv_obj_t *dot_objs[2], bool show_slot, co
 
 static void apply_digit_display_visibility(lv_obj_t *digits[NUM_DIGITS], lv_obj_t *dot_objs[2],
                                            lv_obj_t *mgdl_img, lv_obj_t *unit_label,
+                                           lv_obj_t *unit_img,
                                            const screen_layout_profile_t *layout,
                                            const schedule_runner_t *runner,
                                            screen_element_id_t elem)
@@ -2485,10 +2544,12 @@ static void apply_digit_display_visibility(lv_obj_t *digits[NUM_DIGITS], lv_obj_
   show_object(dot_objs[1], show_time || show_glucose);
   update_cgm_dots_visibility(dot_objs, show_glucose, NULL);
   show_object(mgdl_img, show_glucose);
-  bool degree_visible = show_weather ||
+  const bool glyph = show_weather && degree_glyph(digits, unit_img) != NULL;
+  bool degree_visible = (show_weather && !glyph) ||
                         (show_ha && runner->count > 0 &&
                          runner->schedule[runner->current_idx].label[0] != '\0');
   show_object(unit_label, degree_visible);
+  show_object(unit_img, glyph);
 }
 
 static void apply_widget_visibility(const screen_layout_profile_t *layout)
@@ -2509,8 +2570,9 @@ static void apply_widget_visibility(const screen_layout_profile_t *layout)
 
   const bool show_time_digits = layout_show_time_digits(layout, &primary_runner, SCREEN_ELEM_TIME);
 
-  apply_digit_display_visibility(digit_objs, dots, img_mgdl, label_degree, layout, &primary_runner, SCREEN_ELEM_TIME);
-  apply_digit_display_visibility(aux_digit_objs, aux_dots, img_mgdl_aux, label_degree_aux,
+  apply_digit_display_visibility(digit_objs, dots, img_mgdl, label_degree, img_unit, layout, &primary_runner,
+                                 SCREEN_ELEM_TIME);
+  apply_digit_display_visibility(aux_digit_objs, aux_dots, img_mgdl_aux, label_degree_aux, img_unit_aux,
                                  layout, &aux_runner, SCREEN_ELEM_TIME_AUX);
   show_object(img_ampm, show_time_digits && eeprom_12hour);
 
@@ -2581,6 +2643,7 @@ static void screen_layout_collect_elem_objects(screen_element_id_t id, lv_obj_t 
     screen_layout_push_obj(dots[1], objs, count, 12);
     screen_layout_push_obj(img_mgdl, objs, count, 12);
     screen_layout_push_obj(label_degree, objs, count, 12);
+    screen_layout_push_obj(img_unit, objs, count, 12);
     break;
   case SCREEN_ELEM_TIME_AUX:
     for (int i = 0; i < NUM_DIGITS; i++)
@@ -2589,6 +2652,7 @@ static void screen_layout_collect_elem_objects(screen_element_id_t id, lv_obj_t 
     screen_layout_push_obj(aux_dots[1], objs, count, 12);
     screen_layout_push_obj(img_mgdl_aux, objs, count, 12);
     screen_layout_push_obj(label_degree_aux, objs, count, 12);
+    screen_layout_push_obj(img_unit_aux, objs, count, 12);
     break;
   case SCREEN_ELEM_AMPM:
     screen_layout_push_obj(img_ampm, objs, count, 12);
@@ -3291,6 +3355,12 @@ static void display_apply(bool restart_schedule)
     lv_image_set_inner_align(aux_digit_objs[i], LV_ALIGN_TOP_LEFT);
     lv_obj_set_size(aux_digit_objs[i], DIGIT_WIDTH, DIGIT_HEIGHT);
   }
+  lv_image_set_src(img_unit, lv_image_get_src(img_digits_sprite));
+  lv_image_set_inner_align(img_unit, LV_ALIGN_TOP_LEFT);
+  lv_obj_set_size(img_unit, DIGIT_WIDTH, DIGIT_HEIGHT);
+  lv_image_set_src(img_unit_aux, lv_image_get_src(img_digits_sprite_aux));
+  lv_image_set_inner_align(img_unit_aux, LV_ALIGN_TOP_LEFT);
+  lv_obj_set_size(img_unit_aux, DIGIT_WIDTH, DIGIT_HEIGHT);
 
   find_file(buf, sizeof(buf), eeprom_font[font_index], "dot");
   char aux_dot_buf[128];
@@ -3749,7 +3819,13 @@ static void sync_schedule_runners(void)
 
 static void advance_schedule_runner(schedule_runner_t *runner, time_t now, bool *mode_changed)
 {
-  runner->alternate_active = (runner->count > 1);
+  /* A single slot (e.g. only the outside temperature) is shown too, as long as its data
+   * exists; otherwise the digits fall back to the time. */
+  const bool active = runner->count > 1 ||
+                      (runner->count == 1 && slot_is_available(&runner->schedule[0]));
+  if (active != runner->alternate_active)
+    *mode_changed = true;
+  runner->alternate_active = active;
 
   if (!time_valid || runner->count == 0)
   {
@@ -3848,6 +3924,7 @@ static void update_one_digit_display(const screen_layout_profile_t *layout,
                                      lv_obj_t *dot_objs[2],
                                      lv_obj_t *mgdl_img,
                                      lv_obj_t *unit_label,
+                                     lv_obj_t *unit_img,
                                      bool *show_ampm_out)
 {
   const bool show_time = layout_show_time_digits(layout, runner, elem);
@@ -3859,13 +3936,18 @@ static void update_one_digit_display(const screen_layout_profile_t *layout,
   digit_display_t digits_data = {0};
   digit_display_t value_digits = {0};
   const char *value_unit = "";
+  lv_obj_t *deg_img = NULL; /* °C/°F glyph shown after the temperature */
 
   if (show_glucose)
     fill_glucose_digits(&digits_data, true);
   else if (show_weather)
   {
     fill_weather_digits(&value_digits);
-    value_unit = "\xc2\xb0";
+    deg_img = degree_glyph(digits, unit_img);
+    if (deg_img)
+      lv_image_set_offset_x(deg_img, -(eeprom_fahrenheit ? DIGIT_DEG_F : DIGIT_DEG_C) * DIGIT_WIDTH);
+    else
+      value_unit = "\xc2\xb0";
     digits_data = value_digits;
   }
   else if (show_ha)
@@ -3911,7 +3993,8 @@ static void update_one_digit_display(const screen_layout_profile_t *layout,
     if (show_glucose)
       align_glucose_digits(digits, dot_objs, ox, y_digits, &digits_data);
     else if (show_weather || show_ha)
-      align_value_with_label_digits(digits, dot_objs, ox, y_digits, &value_digits, value_unit, unit_label);
+      align_value_with_label_digits(digits, dot_objs, ox, y_digits, &value_digits, value_unit, unit_label,
+                                    deg_img);
     else if (show_time)
       align_time_style_digits(digits, dot_objs, ox, y_digits, &digits_data, true);
   }
@@ -3923,7 +4006,8 @@ static void update_one_digit_display(const screen_layout_profile_t *layout,
   update_cgm_dots_visibility(dot_objs, show_glucose, show_glucose ? &digits_data : NULL);
   show_object(mgdl_img, show_glucose);
   lv_image_set_offset_x(mgdl_img, -eeprom_glucose_unit * 12);
-  show_object(unit_label, show_weather || (show_ha && value_unit[0] != '\0'));
+  show_object(unit_label, (show_weather || show_ha) && value_unit[0] != '\0');
+  show_object(unit_img, deg_img != NULL);
 }
 
 static void update_display_content(time_t now)
@@ -3949,9 +4033,9 @@ static void update_display_content(time_t now)
 
   lvgl_port_lock(0);
   update_one_digit_display(layout, &primary_runner, SCREEN_ELEM_TIME,
-                           digit_objs, dots, img_mgdl, label_degree, &show_ampm);
+                           digit_objs, dots, img_mgdl, label_degree, img_unit, &show_ampm);
   update_one_digit_display(layout, &aux_runner, SCREEN_ELEM_TIME_AUX,
-                           aux_digit_objs, aux_dots, img_mgdl_aux, label_degree_aux, NULL);
+                           aux_digit_objs, aux_dots, img_mgdl_aux, label_degree_aux, img_unit_aux, NULL);
   show_object(img_ampm, layout_show_time_digits(layout, &primary_runner, SCREEN_ELEM_TIME) && eeprom_12hour);
 
   lv_image_set_offset_x(img_weather, -weather_icon_index * 32);

@@ -12,3 +12,6 @@ CMakeUserPresets.json
 
 # Python bytecode cache
 __pycache__/
+
+# Generated from spiffs_plain/ by every build (tools/compress_spiffs.py); edit spiffs_plain/
+/spiffs/

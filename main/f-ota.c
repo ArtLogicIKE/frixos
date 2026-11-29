@@ -43,6 +43,9 @@ static bool ota_run_pending = false;
 static bool ota_reinstall_mode = false;
 // Lowest free stack seen by any OTA run (the task is gone between runs).
 static size_t ota_stack_free_min = SIZE_MAX;
+// Set when the user switches automatic updates on or off; the OTA task sends
+// one report so the server can tell "updates off" from "unplugged".
+static volatile bool update_setting_report_pending = false;
 
 // Internal function declarations
 static esp_err_t download_file(const char *url, const char *dest_path, int *progress,
@@ -995,7 +998,22 @@ static void ota_quiet_refresh(void)
     manifest_set_ota_in_progress(false);
 }
 
+static void ota_send_update_result(const char *status_str, int code, const char *error_msg);
+
 void f_ota_report_status(update_status_t status, const char *error_msg)
+{
+    ota_send_update_result(status == UPDATE_SUCCESS ? "success" : "failure", status, error_msg);
+}
+
+// The only message sent while automatic updates are off: one report at the
+// moment the user turns them off (and one when they turn them back on).
+void f_ota_update_setting_changed(void)
+{
+    update_setting_report_pending = true;
+    f_ota_trigger_update();
+}
+
+static void ota_send_update_result(const char *status_str, int code, const char *error_msg)
 {
     char update_result_url[512];
     char mac_str[18];
@@ -1013,8 +1031,8 @@ void f_ota_report_status(update_status_t status, const char *error_msg)
     snprintf(update_result_url, sizeof(update_result_url),
              "%s/update_result?status=%s&code=%d&fw=%d&mac=%s&reason=%s",
              UPDATE_SERVER_BASE,
-             status == UPDATE_SUCCESS ? "success" : "failure",
-             status,
+             status_str,
+             code,
              fwversion,
              mac_str,
              encoded_error_msg);
@@ -1584,6 +1602,11 @@ static void ota_update_task(void *pvParameters)
     {
         if (wifi_connected)
         {
+            if (update_setting_report_pending)
+            {
+                update_setting_report_pending = false;
+                ota_send_update_result(eeprom_update_firmware ? "enabled" : "disabled", 0, "");
+            }
             if (eeprom_update_firmware) // reboot reports ride on automatic updates (privacy policy)
                 f_reboot_report();
             size_t stack_free_bytes = uxTaskGetStackHighWaterMark(NULL) * sizeof(StackType_t);

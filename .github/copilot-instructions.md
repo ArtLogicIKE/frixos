@@ -31,7 +31,7 @@ LVGL 9 requires significantly larger stacks than LVGL 8.
 2. **Conditional UI**: Use `lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN)` and `lv_obj_remove_flag(obj, LV_OBJ_FLAG_HIDDEN)` for the clock digits.
 3. **Time Validation**: Always check `time_valid` before attempting to render or update the clock objects.
 4. **Scrolling Text**: The scrolling text is the only element that can handle large string buffers due to its dynamic nature. Keep stock tokens within reasonable length.
-5. **Language**: All comments, default labels, variable names, log messages, and inline strings in source code **must be written in English**. The only exception is the `language_*.json` translation files in `spiffs/`, which contain localized strings by design.
+5. **Language**: All comments, default labels, variable names, log messages, and inline strings in source code **must be written in English**. The only exception is the `language_*.json` translation files in `spiffs_plain/`, which contain localized strings by design.
 6. **Logging**: Use the project function `ESP_LOG_WEB(level, TAG, fmt, ...)` declared in `main/include/frixos.h` (717 call sites, versus 28 direct `ESP_LOGx` calls). It writes to the serial console and to the web log buffer. Each module declares `static const char *TAG = "f-<module>";`. Never log passwords, tokens, account IDs or other secrets; log status codes, endpoint names and lengths instead.
 7. **Error Handling**: Use `ESP_RETURN_ON_ERROR` and `ESP_GOTO_ON_ERROR` for clean error propagation (rare in this code base). Typical code uses an explicit check plus an `ESP_LOG_WEB` line.
 8. **Compilation**: **NEVER** run `idf.py build` (or any equivalent build task/command) at the end of a request unless specifically asked by the user in the prompt. Do not attempt to "verify" code by building unless explicitly requested.
@@ -48,7 +48,7 @@ LVGL 9 requires significantly larger stacks than LVGL 8.
 
 ### UI Settings Toggling
 - **Live Updates**: Use the pattern of `static last_setting` variables within a main loop or dedicated task (like `display_task`) to detect NVS global changes and apply them dynamically (e.g., creating/deleting timers or updating UI objects) without requiring a device reboot.
-- **Conditional Visibility**: When a feature (like animation) is toggled off in the Web UI, its sub-parameters (speed, amplitude) should be hidden with the show/hide logic in the Web UI source (`spiffs/js/`, `spiffs/css/`).
+- **Conditional Visibility**: When a feature (like animation) is toggled off in the Web UI, its sub-parameters (speed, amplitude) should be hidden with the show/hide logic in the Web UI source (`spiffs_plain/js/`, `spiffs_plain/css/`).
 
 ## 📚 Documentation Reference
 - [docs/developer-guide.md](docs/developer-guide.md): build, flash, SPIFFS deployment, local Web UI work.
@@ -59,9 +59,9 @@ LVGL 9 requires significantly larger stacks than LVGL 8.
 
 ### Architecture
 - Single-page app served from the SPIFFS partition `spiffs` (offset `0x670000`, size `0x180000` = 1.5 MB, see `partitions.csv`).
-- Source of truth: `spiffs/` (packed into `build/spiffs.bin`). `frixos-ui/` also exists with `app.js`, `app.css` and `index.html`, which are not in `spiffs/`. Confirm which copy the change belongs to before editing.
-- Layout: `spiffs/index.html`; JS in `spiffs/js/` (core, forms, integrations, savebar, screen-editor, support, system, utils, wifi); CSS in `spiffs/css/` (components, forms, layout, screen-editor, variables); i18n in `spiffs/i18n/`; screen layouts `spiffs/*.layout` (Default, Diabetic, HAGraph, HomeAssistant, Weather); images in `spiffs/`.
-- **Files are NOT minified.** The `spiffs/` folder is packed as-is.
+- Source of truth: `spiffs_plain/`. Every build regenerates `spiffs/` from it (`tools/compress_spiffs.py`: `.js/.css/.html/.json` stored as `.gz`, the rest copied) and packs that into `build/spiffs.bin`; never edit `spiffs/`, it is wiped on each build and git-ignored. `frixos-ui/` also exists with `app.js`, `app.css` and `index.html`, which are not in `spiffs_plain/`. Confirm which copy the change belongs to before editing.
+- Layout: `spiffs_plain/index.html`; JS in `spiffs_plain/js/` (core, forms, integrations, savebar, screen-editor, support, system, utils, wifi); CSS in `spiffs_plain/css/` (components, forms, layout, screen-editor, variables); i18n in `spiffs_plain/i18n/`; screen layouts `spiffs_plain/*.layout` (Default, Diabetic, HAGraph, HomeAssistant, Weather); images in `spiffs_plain/`.
+- **Files are NOT minified**, only gzipped in `spiffs/`.
 - JPEG assets dominate the partition size (folder ~1.2 MB in total).
 - OTA does not update SPIFFS. Flash it separately: `idf.py spiffs-flash` or `esptool.py write_flash 0x670000 build/spiffs.bin`.
 
@@ -74,7 +74,7 @@ LVGL 9 requires significantly larger stacks than LVGL 8.
 
 ### i18n Rules
 - All user-facing strings use `data-i18n="key.path"` attributes; JS resolves them at runtime.
-- Translation keys live in `spiffs/i18n/language_XX.json` (en, de, fr, it, pt, sv, da, pl, es).
+- Translation keys live in `spiffs_plain/i18n/language_XX.json` (en, de, fr, it, pt, sv, da, pl, es).
 - When adding a new UI label, always add the key to **all 9 language files**.
 - Default fallback text in HTML must be in English.
 

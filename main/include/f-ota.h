@@ -49,6 +49,8 @@ void f_ota_start_update_thread(void);
 void f_ota_stop_update_thread(void);
 void f_ota_trigger_update(void);
 void f_ota_trigger_reinstall(void);
+// Automatic updates were switched on/off: report it once to the update server.
+void f_ota_update_setting_changed(void);
 // Lowest free stack (bytes) seen by an OTA run; SIZE_MAX before the first run.
 size_t f_ota_stack_free_min(void);
 

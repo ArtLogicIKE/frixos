@@ -1,4 +1,4 @@
-// Generates spiffs/Diabetic.layout: a layout tuned for CGM users.
+// Generates spiffs_plain/Diabetic.layout: a layout tuned for CGM users.
 //   Top:    clock + weather / moon / glucose readout / wifi / trend
 //   Middle: scrolling message
 //   Bottom: glucose chart (graph bound to [CGM:glucose])
@@ -10,7 +10,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.resolve(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'spiffs/js/screen-editor.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'spiffs_plain/js/screen-editor.js'), 'utf8');
 
 const noop = () => {};
 const sandbox = {
@@ -91,6 +91,6 @@ if (bytes !== expected) {
   process.exit(1);
 }
 
-const out = path.join(root, 'spiffs/Diabetic.layout');
+const out = path.join(root, 'spiffs_plain/Diabetic.layout');
 fs.writeFileSync(out, json + '\n');
 console.log(`Wrote ${out} (${json.length} chars, encodes to ${bytes} bytes OK)`);
