@@ -323,7 +323,7 @@ curl.exe -s -X POST "$HOST/api/settings" -H "Content-Type: application/json" --d
 
 | Key | Meaning | Type / range | Example body |
 |-----|---------|--------------|--------------|
-| `p25` | HA base URL | string, max 199. Trailing `/` stripped | `{"p25":"http://homeassistant.local:8123"}` |
+| `p25` | HA base URL | string, max 199. Trailing `/` stripped | `{"p25":"http://192.168.1.50"}` |
 | `p26` | HA long-lived token (write-only) | string, max 254 | `{"p26":"eyJ..."}` |
 | `p27` | HA refresh | **minutes**, `1`–`7200` | `{"p27":2}` |
 | `p28` | Finnhub API key (write-only) | string, max 63 | `{"p28":"api_key"}` |

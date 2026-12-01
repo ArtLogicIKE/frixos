@@ -483,8 +483,9 @@
       "token": "Token di accesso a lunga durata",
       "token_placeholder": "Inserisci il tuo token",
       "refresh_interval": "Aggiornamento (min.)",
-      "server_url_placeholder": "es. http://homeassistant.local:8123",
-      "url_protocol_missing": "L'URL deve iniziare con http:// o https://, ad es. http://192.168.1.50:8123"
+      "server_url_placeholder": "es. http://192.168.1.50",
+      "url_protocol_missing": "L'URL deve iniziare con http:// o https://, ad es. http://192.168.1.50",
+      "port_hint": "Copia l'indirizzo che il browser mostra per Home Assistant, con l'indirizzo IP. Home Assistant OS usa la porta 80 dalla 2026.8 (nessuna porta necessaria); le installazioni precedenti e Docker usano di solito :8123."
     },
     "stock": {
       "title": "Quotazioni azionarie",

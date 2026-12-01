@@ -483,8 +483,9 @@
       "token": "Långlivad åtkomsttoken",
       "token_placeholder": "Ange din token",
       "refresh_interval": "Uppdatering (min.)",
-      "server_url_placeholder": "t.ex. http://homeassistant.local:8123",
-      "url_protocol_missing": "URL:en måste börja med http:// eller https://, t.ex. http://192.168.1.50:8123"
+      "server_url_placeholder": "t.ex. http://192.168.1.50",
+      "url_protocol_missing": "URL:en måste börja med http:// eller https://, t.ex. http://192.168.1.50",
+      "port_hint": "Kopiera adressen som webbläsaren visar för Home Assistant, med IP-adressen. Home Assistant OS använder port 80 sedan 2026.8 (ingen port behövs); äldre installationer och Docker använder oftast :8123."
     },
     "stock": {
       "title": "Aktiekurser",

@@ -483,8 +483,9 @@
       "token": "Langlebiges Zugriffstoken",
       "token_placeholder": "Geben Sie Ihr Token ein",
       "refresh_interval": "Aktualisierung (Min.)",
-      "server_url_placeholder": "z. B. http://homeassistant.local:8123",
-      "url_protocol_missing": "Die URL muss mit http:// oder https:// beginnen, z. B. http://192.168.1.50:8123"
+      "server_url_placeholder": "z. B. http://192.168.1.50",
+      "url_protocol_missing": "Die URL muss mit http:// oder https:// beginnen, z. B. http://192.168.1.50",
+      "port_hint": "Kopieren Sie die Adresse, die Ihr Browser für Home Assistant anzeigt, mit der IP-Adresse. Home Assistant OS nutzt seit 2026.8 Port 80 (keine Portangabe nötig); ältere Installationen und Docker meist :8123."
     },
     "stock": {
       "title": "Aktienkurse",

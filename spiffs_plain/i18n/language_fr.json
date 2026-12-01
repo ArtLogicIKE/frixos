@@ -483,8 +483,9 @@
       "token": "Jeton d'accès longue durée",
       "token_placeholder": "Entrez votre jeton",
       "refresh_interval": "Actualisation (min.)",
-      "server_url_placeholder": "p. ex. http://homeassistant.local:8123",
-      "url_protocol_missing": "L'URL doit commencer par http:// ou https://, par ex. http://192.168.1.50:8123"
+      "server_url_placeholder": "p. ex. http://192.168.1.50",
+      "url_protocol_missing": "L'URL doit commencer par http:// ou https://, par ex. http://192.168.1.50",
+      "port_hint": "Copiez l'adresse affichée par votre navigateur pour Home Assistant, avec l'adresse IP. Home Assistant OS utilise le port 80 depuis la 2026.8 (aucun port à indiquer) ; les installations plus anciennes et Docker utilisent généralement :8123."
     },
     "stock": {
       "title": "Cours boursiers",
