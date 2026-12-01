@@ -19,7 +19,8 @@ the full push: manifest.txt is the tiny anchored bootstrap (served to legacy
 set (served when the device sends ?fw=<70+>). Two YubiKey touches per push.
 
 Releases >= 75 add manifest_gz.txt (third touch): the same set with web files
-(js/css/html/json) as .gz copies, served to ?fw=<75+>, whose firmware serves
+(js/css/html/json) as .gz copies, served to ?fw=<75+>. Plain files come from
+spiffs_plain/, the gz set from spiffs/ as the last idf.py build made it, whose firmware serves
 them gzipped and deletes each plain file once its .gz is in place. Firmware 70-74
 keeps getting manifest_full.txt, so its update to 75 swaps no files; 75 then
 fetches the gz set on its first boot.
@@ -46,7 +47,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 from make_manifest import EXCLUDE, make_manifest, sha256_file  # noqa: E402
 
 REPO = Path(__file__).resolve().parent
-SPIFFS = REPO / "spiffs"
+SPIFFS = REPO / "spiffs_plain"  # the uncompressed tree: legacy (<75) devices get it as is
+SPIFFS_GZ = REPO / "spiffs"     # built from SPIFFS by idf.py build: web files as .gz (fw >= 75)
 FIRMWARE = REPO / "build" / "frixos.bin"
 WWW = REPO.parent / "frixos-web" / "www"
 
@@ -56,10 +58,9 @@ WWW = REPO.parent / "frixos-web" / "www"
 ANCHOR_REL = "favicon.ico"
 
 # Web files shipped gzipped to fw >= GZ_MIN_FW (the device never opens these
-# itself; the browser unpacks them). Staged under build/ for signing.
+# itself; the browser unpacks them). They come from SPIFFS_GZ, which every build
+# regenerates from SPIFFS (tools/compress_spiffs.py).
 GZ_MIN_FW = 75
-GZ_EXT = {".js", ".css", ".html", ".json"}
-GZ_STAGE = REPO / "build" / "spiffs_gz"
 
 
 def spiffs_files():
@@ -112,24 +113,35 @@ def copy_tree(ver_dir: Path):
         shutil.copy2(src, dst)
 
 
-def build_gz_stage(ver_dir: Path):
-    """Stage the spiffs tree with web files as <name>.gz (mtime 0, so an
-    unchanged file always gzips to the same bytes and devices skip it) and
-    publish the .gz copies next to the plain ones."""
-    shutil.rmtree(GZ_STAGE, ignore_errors=True)
+def check_gz_tree():
+    """Abort unless SPIFFS_GZ is the current build of SPIFFS: every plain file is
+    there either as is or as <name>.gz that unpacks to it, and nothing else."""
+    if not SPIFFS_GZ.is_dir():
+        sys.exit(f"error: {SPIFFS_GZ} not found - run idf.py build first")
+    expected = set()
     for src in spiffs_files():
         rel = src.relative_to(SPIFFS)
-        if src.suffix in GZ_EXT:
-            dst = GZ_STAGE / rel.with_name(rel.name + ".gz")
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(gzip.compress(src.read_bytes(), compresslevel=9, mtime=0))
-            pub = ver_dir / dst.relative_to(GZ_STAGE)
-            pub.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(dst, pub)
+        gz = SPIFFS_GZ / rel.with_name(rel.name + ".gz")
+        if gz.is_file():
+            ok = gzip.decompress(gz.read_bytes()) == src.read_bytes()
+            expected.add(gz)
         else:
-            dst = GZ_STAGE / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+            ok = (SPIFFS_GZ / rel).is_file() and (SPIFFS_GZ / rel).read_bytes() == src.read_bytes()
+            expected.add(SPIFFS_GZ / rel)
+        if not ok:
+            sys.exit(f"error: {SPIFFS_GZ} is out of date ({rel}) - run idf.py build first")
+    extra = [p for p in SPIFFS_GZ.rglob("*") if p.is_file() and p not in expected
+             and p.relative_to(SPIFFS_GZ).as_posix() not in EXCLUDE]
+    if extra:
+        sys.exit(f"error: {SPIFFS_GZ} has files not in {SPIFFS} ({extra[0].name}) - run idf.py build first")
+
+
+def publish_gz_files(ver_dir: Path):
+    """Publish the .gz copies next to the plain ones (the rest is identical)."""
+    for src in sorted(SPIFFS_GZ.rglob("*.gz")):
+        dst = ver_dir / src.relative_to(SPIFFS_GZ)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
 
 
 def main():
@@ -165,6 +177,8 @@ def main():
     audit_manifest = manifest_full_out if dual else manifest_out
     manifest_gz_out = ver_dir / "manifest_gz.txt"
     with_gz = args.version >= GZ_MIN_FW
+    if with_gz and dual and not args.firmware_only:
+        check_gz_tree()
 
     if args.files_only:
         src_manifest = manifest_full_out if dual else manifest_out
@@ -197,9 +211,9 @@ def main():
             if with_gz:
                 # Last, so it carries the highest generation (a 75 device
                 # applies full during the update, then fetches gz).
-                build_gz_stage(ver_dir)
+                publish_gz_files(ver_dir)
                 print("signing gzip manifest (3rd) - YubiKey touch...")
-                make_manifest(args.version, GZ_STAGE, None, manifest_gz_out, args.pin,
+                make_manifest(args.version, SPIFFS_GZ, None, manifest_gz_out, args.pin,
                               fw_line=fw_line,
                               min_generated=parse_manifest(manifest_full_out)[2])
         else:
@@ -268,9 +282,9 @@ def main():
             make_manifest(args.version, SPIFFS, FIRMWARE, manifest_full_out, args.pin,
                           min_generated=parse_manifest(manifest_out)[2])
             if with_gz:
-                build_gz_stage(ver_dir)
+                publish_gz_files(ver_dir)
                 print("signing gzip manifest (3rd) - YubiKey touch...")
-                make_manifest(args.version, GZ_STAGE, FIRMWARE, manifest_gz_out, args.pin,
+                make_manifest(args.version, SPIFFS_GZ, FIRMWARE, manifest_gz_out, args.pin,
                               min_generated=parse_manifest(manifest_full_out)[2])
         else:
             write_files_txt(ver_dir / "files.txt")

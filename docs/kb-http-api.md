@@ -249,7 +249,7 @@ These also exist in the **screen blob header** (fonts, color filters) or **messa
 | `p06` | Show scrolling message | `0`/`1` (mirrors message widget enabled) | `{"p06":1}` |
 | `p07` | Show weather icon | `0`/`1` (mirrors weather widget enabled) | `{"p07":1}` |
 
-Valid font names: `bold`, `light`, `lcd`, `nixie`, `robrito`, `ficasso`, `lichten`, `kablame`, `kablamo`, `kaboom`, `kabboom`, `user1`, `user2`.
+Valid font names: `bold`, `light`, `lcd`, `nixie`, `robrito`, `ficasso`, `lichten`, `kablame`, `kablamo`, `kaboom`, `kabboom`, `dreamsky`, `solstice`, `flap`, `flapi`, `user1`, `user2`.
 
 **Aux digit fonts** (`day_aux_font` / `night_aux_font`) are **not** JSON settings. Set them in the `/api/screen` header (offsets 36 and 48).
 
@@ -323,7 +323,7 @@ curl.exe -s -X POST "$HOST/api/settings" -H "Content-Type: application/json" --d
 
 | Key | Meaning | Type / range | Example body |
 |-----|---------|--------------|--------------|
-| `p25` | HA base URL | string, max 199. Trailing `/` stripped | `{"p25":"http://homeassistant.local:8123"}` |
+| `p25` | HA base URL | string, max 199. Trailing `/` stripped | `{"p25":"http://192.168.1.50"}` |
 | `p26` | HA long-lived token (write-only) | string, max 254 | `{"p26":"eyJ..."}` |
 | `p27` | HA refresh | **minutes**, `1`–`7200` | `{"p27":2}` |
 | `p28` | Finnhub API key (write-only) | string, max 63 | `{"p28":"api_key"}` |

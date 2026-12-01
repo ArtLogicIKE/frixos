@@ -1022,7 +1022,7 @@ static bool is_valid_hostname_char(char c)
 // Valid font names (from UI select options)
 static const char *const VALID_FONTS[] = {
     "bold", "light", "lcd", "nixie", "robrito", "ficasso", "lichten",
-    "kablame", "kablamo", "kaboom", "kabboom", "user1", "user2"
+    "kablame", "kablamo", "kaboom", "kabboom", "dreamsky", "solstice", "flap", "flapi", "user1", "user2"
 };
 static const int NUM_VALID_FONTS = sizeof(VALID_FONTS) / sizeof(VALID_FONTS[0]);
 
@@ -1902,7 +1902,10 @@ esp_err_t settings_post_handler(httpd_req_t *req)
     cJSON *update_firmware = cJSON_GetObjectItem(root, "p39");
     if (cJSON_IsNumber(update_firmware))
     {
+        uint8_t was = eeprom_update_firmware;
         eeprom_update_firmware = (uint8_t)update_firmware->valueint;
+        if (eeprom_update_firmware != was)
+            f_ota_update_setting_changed();
     }
 
     // Process location settings
@@ -3649,8 +3652,9 @@ esp_err_t ota_post_handler(httpd_req_t *req)
                  filename, total_received);
         httpd_resp_send(req, response, HTTPD_RESP_USE_STRLEN);
 
-        // Notify that display should be updated
-        display_changed();
+        // Redraw on the display task: display_changed() here ran LVGL and the image
+        // decoders on the httpd stack and overflowed it (8 KB, only ~60-300 B spare).
+        settings_updated = true;
     }
 
     ESP_LOG_WEB(ESP_LOG_INFO, TAG, "File upload complete: %s, %d bytes received", filename, total_received);
@@ -4005,7 +4009,7 @@ esp_err_t files_delete_handler(httpd_req_t *req)
     }
 
     cJSON_Delete(root);
-    display_changed();
+    settings_updated = true; // redraw on the display task, not the httpd stack
 
     char response[128];
     httpd_resp_set_type(req, "application/json");
@@ -4068,7 +4072,7 @@ esp_err_t files_rename_handler(httpd_req_t *req)
     }
 
     cJSON_Delete(root);
-    display_changed();
+    settings_updated = true; // redraw on the display task, not the httpd stack
 
     httpd_resp_set_type(req, "application/json");
     httpd_resp_send(req, "{\"status\":\"ok\",\"message\":\"File renamed\"}", HTTPD_RESP_USE_STRLEN);

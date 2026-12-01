@@ -49,7 +49,7 @@ Connection settings (SSID, password, hostname) are saved to NVS and trigger a de
 
 ## Multilingual Settings UI
 
-The settings interface is a **single-page web app** served from SPIFFS (`spiffs/`) with full internationalization:
+The settings interface is a **single-page web app** served from SPIFFS (source in `spiffs_plain/`, gzipped into `spiffs/` by each build) with full internationalization:
 
 | Language | Code |
 |----------|------|
@@ -63,7 +63,7 @@ The settings interface is a **single-page web app** served from SPIFFS (`spiffs/
 | Polish   | `pl` |
 | Spanish  | `es` |
 
-- **Translation files** — `spiffs/language_*.json` for each language
+- **Translation files** — `spiffs_plain/i18n/language_*.json` for each language
 - **UI toggle** — Language selector in the header; preference is stored in `eeprom_language`
 - **Dark/light theme** — Theme toggle for the web UI
 - **Sections** — Settings, Advanced, Integrations, Status, Update, Restart
@@ -80,7 +80,7 @@ The display engine (`main/f-display.c`) uses:
 
 - **LVGL** — Light and Versatile Graphics Library for rendering
 - **ST7735S** — 128×128 SPI LCD with double buffering (8-line height) to reduce tearing
-- **Digit sprites** — Time digits are rendered from a sprite sheet (18×36 px per digit) via `lv_image_set_offset_x()` for fast updates
+- **Digit sprites** — Time digits are rendered from a sprite sheet (18×36 px per digit) via `lv_image_set_offset_x()` for fast updates; the sheet holds 0–9, a minus sign (index 10) and °C/°F unit glyphs (11, 12), 234×36 in all; a 10-glyph sheet shows no minus, and a sheet without the unit glyphs falls back to a white text degree sign
 - **Theme support** — Day/night fonts, weather icons, moon phases, and color filters are theme-specific (e.g. `default-`, `nixie-`, `ficasso-`)
 
 ### Font Caching
@@ -245,7 +245,7 @@ frixos/
 │   ├── f-stocks.c        # Finnhub stock API
 │   ├── f-wifi.c          # WiFi, weather, NTP
 │   └── frixos_*.c       # Custom bitmap fonts
-├── spiffs/
+├── spiffs_plain/          # Web UI and themes (edit here; each build gzips it into spiffs/)
 │   ├── index.html        # Settings UI
 │   ├── index.js          # UI logic, i18n
 │   ├── language_*.json   # Translations

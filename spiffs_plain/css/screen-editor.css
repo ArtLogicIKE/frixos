@@ -1,0 +1,747 @@
+/* ============================================================
+   Layout / screen editor — glass-themed
+   Variable names map to glass tokens via the aliases in variables.css.
+   ============================================================ */
+
+.screen-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.screen-top-row {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+/* dark "device screen" frame so the canvas reads like the real display */
+.screen-canvas-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    padding: 14px;
+    border-radius: 18px;
+    background: radial-gradient(120% 120% at 50% 0%, #1a1f2b, #06070a);
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 18px 38px -20px rgba(0,0,0,.7);
+}
+
+.screen-status {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    background: var(--net-bg);
+    border: 1px solid var(--net-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    min-height: 1.4em;
+}
+
+.screen-canvas {
+    box-sizing: content-box;
+    position: relative;
+    width: 512px;   /* 128 * 4 */
+    height: 512px;  /* 128 * 4 */
+    border: 1px solid rgba(255,255,255,0.10);
+    background-color: #05060a;
+    background-image:
+        linear-gradient(to right, rgba(0,170,255,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,170,255,0.07) 1px, transparent 1px);
+    background-size: 16px 16px; /* 4px * 4 -> show every 4px */
+    border-radius: 8px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+}
+
+.screen-canvas:focus-visible {
+    box-shadow: 0 0 0 2px var(--cyan);
+}
+
+.screen-canvas::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 93.75%;   /* 120px diameter on 128px matrix (radius 60px) */
+    height: 93.75%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.screen-canvas::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 89.0625%;  /* 114px diameter — 6px smaller on the 128px matrix */
+    height: 89.0625%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (max-width: 640px) {
+    .screen-canvas {
+        width: 256px;  /* 128 * 2 */
+        height: 256px;
+        background-size: 8px 8px;
+    }
+    .screen-palette {
+        flex: 1 1 100%;
+    }
+}
+
+.screen-palette {
+    flex: 1 1 200px;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--net-border);
+    background: var(--net-bg);
+    border-radius: 16px;
+    padding: 12px;
+}
+.screen-palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.palette-help-btn {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--net-border);
+    background: var(--card-bg-color);
+    color: var(--ink);
+    font-family: var(--jost);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+.palette-help-btn:hover { border-color: var(--cyan); }
+.palette-swatch.palette-add-swatch {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--cyan);
+}
+.palette-item-add {
+    cursor: pointer;
+    border-style: dashed;
+}
+.screen-add-items {
+    max-height: 60vh;
+    text-align: center;
+}
+button.palette-item { cursor: pointer; font-family: inherit; }
+/* .modal .box (components.css) centres and narrows every dialog */
+.modal .box.screen-help-box {
+    max-width: 560px;
+    text-align: left;
+}
+.modal .box.screen-help-box h2 { text-align: center; }
+.screen-help-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0;
+    padding-right: 4px;
+}
+.screen-help-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 14px;
+}
+.screen-help-item:first-child { margin-top: 0; }
+.screen-help-list dt {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink);
+}
+.screen-delete-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--net-border);
+}
+.screen-help-list dd {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+}
+.screen-palette h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+    font-family: var(--jost);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: .03em;
+    color: var(--ink);
+}
+.palette-items {
+    display: grid;
+    /* Columns as narrow as the 50px swatch allows - pack as many per row as fit */
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    /* Uniform rows so the 5-row cap below is exact (swatch 50 + 2-line label + padding) */
+    grid-auto-rows: 96px;
+    gap: 8px;
+    margin-top: 10px;
+    /* Show 5 rows, scroll the rest */
+    max-height: calc(5 * 96px + 4 * 8px);
+    overflow-y: auto;
+    align-content: start;
+}
+
+/* Narrow columns: keep labels to two ellipsized lines so rows stay uniform */
+.palette-item > div:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    width: 100%;
+    word-break: break-word;
+}
+
+.palette-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    border: 1px solid var(--net-border);
+    background: var(--card-bg-color);
+    cursor: grab;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    color: var(--ink);
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.palette-item:hover { border-color: var(--cyan); }
+
+.palette-item:active {
+    cursor: grabbing;
+}
+
+.palette-item-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.palette-item-selected {
+    background: var(--primary-color);
+    border-color: var(--cyan-deep);
+    color: #fff;
+}
+
+.palette-item-selected:hover {
+    border-color: var(--cyan-press);
+}
+
+.palette-item-selected .palette-swatch {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.palette-item-on:not(.palette-item-selected) .palette-swatch {
+    box-shadow: inset 0 0 0 2px var(--proj-green);
+}
+
+.palette-item-toggle,
+.palette-item-meta {
+    cursor: pointer;
+}
+
+.palette-swatch {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    border: 1px solid var(--net-border);
+    background: #06070a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.screen-element {
+    position: absolute;
+    border: 1px dashed rgba(255,255,255,0.35);
+    border-radius: 6px;
+    background: transparent;
+    cursor: move;
+    touch-action: none;
+    overflow: hidden;
+}
+
+.screen-element.selected {
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 0 1px var(--primary-color), 0 0 10px rgba(0,170,255,.5);
+}
+
+.screen-guide {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.screen-guide-matrix { z-index: 20; }
+.screen-guide-center { z-index: 20; }
+
+.screen-guide-v { top: 0; bottom: 0; width: 0; }
+.screen-guide-h { left: 0; right: 0; height: 0; }
+
+.screen-guide-matrix.screen-guide-v { border-left: 1px dotted rgba(239, 68, 68, 0.85); }
+.screen-guide-matrix.screen-guide-h { border-top: 1px dotted rgba(239, 68, 68, 0.85); }
+.screen-guide-center.screen-guide-v { border-left: 1px dotted rgba(34, 197, 94, 0.9); }
+.screen-guide-center.screen-guide-h { border-top: 1px dotted rgba(34, 197, 94, 0.9); }
+.screen-guide-selection.screen-guide-v { border-left: 1px dotted rgba(34, 197, 94, 0.9); }
+.screen-guide-selection.screen-guide-h { border-top: 1px dotted rgba(34, 197, 94, 0.9); }
+
+.screen-preview {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.screen-preview-palette {
+    flex: none;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.screen-preview-glucose_level { aspect-ratio: 14 / 20; }
+.screen-preview-glucose_trend { aspect-ratio: 12 / 14; }
+.screen-preview-wifi_off { aspect-ratio: 20 / 20; }
+.screen-preview-weather { aspect-ratio: 32 / 22; }
+.screen-preview-moon { aspect-ratio: 14 / 14; }
+.screen-preview-time { aspect-ratio: 80 / 36; }
+.screen-preview-glucose { aspect-ratio: 70 / 36; }
+.screen-preview-ampm { aspect-ratio: 10 / 20; }
+.screen-preview-message { aspect-ratio: 128 / 9; }
+
+.screen-preview-matrix {
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+}
+
+.screen-preview-sprite,
+.screen-preview-contained {
+    background-repeat: no-repeat;
+}
+
+.screen-preview-text {
+    width: 100%;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    line-height: 1;
+    text-align: left;
+}
+
+.screen-preview-text-time {
+    font-family: "Courier New", monospace;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.screen-preview-text-message {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 8px;
+}
+
+.palette-swatch .screen-preview {
+    opacity: 0.9;
+}
+
+.screen-options {
+    border: 1px solid var(--net-border);
+    background: var(--net-bg);
+    border-radius: 16px;
+    padding: 16px;
+    overflow: visible;
+}
+
+.screen-options h3 {
+    margin-top: 0;
+    font-family: var(--jost);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: .03em;
+    color: var(--ink);
+}
+
+.screen-options .form-group {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    flex-wrap: nowrap;
+    margin-bottom: 10px;
+}
+
+.screen-options .form-group label {
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    margin-bottom: 0;
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.screen-options .form-group input[type="number"],
+.screen-options .form-group select {
+    width: 100%;
+    max-width: 11rem;
+    min-width: 0;
+    height: 40px;
+    flex: unset;
+    justify-self: start;
+}
+
+.screen-options .form-group input[type="color"] {
+    width: 2.75rem;
+    height: 2.25rem;
+    padding: 2px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background-color: var(--input-bg);
+    justify-self: start;
+    flex: unset;
+    max-width: none;
+}
+
+.screen-options .form-group .gswitch {
+    order: 0;
+    margin-top: 0;
+    justify-self: start;
+}
+
+.screen-options .form-group:has(textarea) {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+}
+
+/* phones: a fixed 10.5rem label column leaves no room for the control, so
+   stack label-over-control like the textarea rows already do */
+@media (max-width: 560px) {
+    .screen-options .form-group {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+    .screen-options .form-group label {
+        margin-bottom: 4px;
+    }
+    .screen-options .form-group input[type="number"],
+    .screen-options .form-group select {
+        max-width: none;
+    }
+}
+
+.screen-options .form-group:has(textarea) label {
+    margin-bottom: 4px;
+}
+
+.screen-options textarea {
+    width: 100%;
+    max-width: none;
+    min-height: 56px;
+    resize: vertical;
+}
+
+.textarea-token-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.textarea-token-highlight,
+.textarea-token-wrap .textarea-token-input {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--input-border);
+    border-radius: 16px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: normal;
+    line-height: 1.4;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+.textarea-token-highlight {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    pointer-events: none;
+    color: #000;
+    background: var(--input-bg);
+    border-color: transparent;
+    scrollbar-width: none;
+}
+
+.theme-dark .textarea-token-highlight {
+    color: #fff;
+}
+
+.textarea-token-highlight::-webkit-scrollbar {
+    display: none;
+}
+
+.textarea-token-wrap .textarea-token-input {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: #000;
+    resize: vertical;
+}
+
+.theme-dark .textarea-token-wrap .textarea-token-input {
+    caret-color: #fff;
+}
+
+.textarea-token-wrap .textarea-token-input::selection {
+    background: rgba(0, 170, 255, 0.35);
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.token-in-text {
+    color: var(--token-text-color);
+    /* No bold: the overlay must match the textarea's character widths exactly,
+       otherwise the caret drifts out of place. Colour alone marks the token. */
+}
+
+.token-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--cyan-deep);
+    background: var(--code-bg);
+    border: 1px solid var(--hairline);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: all .15s;
+}
+.token-code:hover { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+.token-tooltip {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    z-index: 30;
+    min-width: 180px;
+    max-width: 260px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    color: var(--ink);
+    font-family: var(--ui);
+    white-space: normal;
+}
+.token-code:hover .token-tooltip,
+.token-code:focus .token-tooltip { display: block; }
+.token-tooltip-example { display: block; font-family: var(--mono); font-size: 11px; color: var(--cyan-deep); margin-bottom: 4px; }
+.token-tooltip-desc { display: block; font-size: 11.5px; color: var(--ink-2); }
+
+.screen-token-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: visible;
+}
+
+.screen-message-tokens { overflow: visible; }
+.screen-message-tokens h4 { margin: 10px 0 6px; font-size: 0.92rem; color: var(--ink); }
+
+.screen-display-schedule {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.screen-display-schedule h4 { margin: 0 0 8px; font-size: 0.92rem; color: var(--ink); }
+
+.display-schedule-list { margin-bottom: 10px; }
+
+.schedule-slot-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.schedule-slot-row select { flex: 0 0 auto; height: 40px; width: auto; }
+.schedule-slot-row input[type="number"] { width: 70px; flex: 0 0 auto; height: 40px; }
+.schedule-slot-row .schedule-slot-sec { flex: 0 0 auto; color: var(--text-secondary); font-size: 0.9em; }
+.schedule-slot-row input[type="text"] { flex: 1 1 120px; min-width: 100px; height: 40px; }
+.schedule-slot-row input.schedule-slot-entity { flex: 1 1 160px; min-width: 120px; }
+.schedule-slot-row input.schedule-slot-unit { width: 70px; flex: 0 0 auto; }
+.schedule-slot-row input.schedule-slot-label { flex: 0 0 auto; width: 22ch; max-width: 22ch; min-width: 0; }
+.schedule-slot-row button {
+    flex: 0 0 auto; cursor: pointer; padding: 6px 12px; height: 40px;
+    border: 1px solid var(--hairline); border-radius: 999px; background: var(--ctrl-bg); color: var(--proj-red);
+}
+.screen-schedule-add {
+    margin-top: 4px; cursor: pointer; padding: 8px 16px;
+    border: 1px solid var(--hairline); border-radius: 999px; background: var(--ctrl-bg); color: var(--cyan-deep); font-weight: 500;
+}
+
+.screen-options-mode-note {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.screen-options .screen-font-samples {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+}
+
+.screen-options .screen-font-samples h4 {
+    margin: 10px 0 8px;
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+.screen-font-samples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+}
+
+.screen-font-sample-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid var(--net-border);
+    border-radius: 10px;
+    background: var(--card-bg-color);
+    cursor: pointer;
+}
+
+.screen-font-sample-box.selected {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.screen-font-sample-name {
+    font-size: 0.75rem;
+    color: var(--text-color);
+    text-transform: capitalize;
+}
+
+.screen-font-sample-thumb {
+    width: 100%;
+    max-width: 90px;
+    height: 36px;
+    background-color: #000;
+    border-radius: 6px;
+    border: 1px solid var(--net-border);
+    flex-shrink: 0;
+}
+
+.screen-font-sample-thumb-missing {
+    background-image: none !important;
+}
+
+.screen-preview-text-message,
+.screen-preview-text-text,
+.screen-preview-text-text_1,
+.screen-preview-text-text_2,
+.screen-preview-text-text_3,
+.screen-preview-text-text_4,
+.screen-preview-text-text_5,
+.screen-preview-text-text_6,
+.screen-preview-text-text_7,
+.screen-preview-text-text_8,
+.screen-preview-text-digit_label,
+.screen-preview-text-digit_label_aux {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 8px;
+    text-align: left;
+}
+
+.screen-preview-matrix.screen-preview-message,
+.screen-preview-matrix.screen-preview-text_1,
+.screen-preview-matrix.screen-preview-text_2,
+.screen-preview-matrix.screen-preview-text_3,
+.screen-preview-matrix.screen-preview-text_4,
+.screen-preview-matrix.screen-preview-text_5,
+.screen-preview-matrix.screen-preview-text_6,
+.screen-preview-matrix.screen-preview-text_7,
+.screen-preview-matrix.screen-preview-text_8,
+.screen-preview-matrix.screen-preview-digit_label,
+.screen-preview-matrix.screen-preview-digit_label_aux {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.screen-preview.screen-preview-palette-static-label {
+    overflow: visible;
+}
+
+.screen-preview-text-palette-static {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1;
+    overflow: visible;
+}
+
+.screen-preview-text-digit {
+    font-size: 2em;
+    line-height: 1;
+}

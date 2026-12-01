@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-SPIFFS = Path(__file__).resolve().parent.parent / "spiffs"
+SPIFFS = Path(__file__).resolve().parent.parent / "spiffs_plain"
 
 BLACK = (0, 0, 0)
 MOON_LIGHT = (228, 228, 220)
