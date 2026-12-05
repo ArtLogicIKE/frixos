@@ -1,0 +1,242 @@
+{
+ "hero.webp": {
+  "id": 2215,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-hero-scaled.webp",
+  "size": 76064
+ },
+ "builtin-default.webp": {
+  "id": 2216,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-builtin-default.webp",
+  "size": 42078
+ },
+ "builtin-weather.webp": {
+  "id": 2217,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-builtin-weather.webp",
+  "size": 62624
+ },
+ "builtin-diabetic.webp": {
+  "id": 2218,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-builtin-diabetic.webp",
+  "size": 69652
+ },
+ "builtin-homeassistant.webp": {
+  "id": 2219,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-builtin-homeassistant.webp",
+  "size": 79082
+ },
+ "builtin-hagraph.webp": {
+  "id": 2220,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-builtin-hagraph.webp",
+  "size": 53812
+ },
+ "builtin-diabetic-night.webp": {
+  "id": 2221,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-builtin-diabetic-night.webp",
+  "size": 62664
+ },
+ "showcase-clock-glucose.webp": {
+  "id": 2222,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-showcase-clock-glucose.webp",
+  "size": 48058
+ },
+ "showcase-weather-station.webp": {
+  "id": 2223,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-showcase-weather-station.webp",
+  "size": 38170
+ },
+ "showcase-calendar.webp": {
+  "id": 2224,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-showcase-calendar.webp",
+  "size": 49186
+ },
+ "showcase-night-red.webp": {
+  "id": 2225,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-showcase-night-red.webp",
+  "size": 15220
+ },
+ "showcase-icon.webp": {
+  "id": 2226,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-showcase-icon.webp",
+  "size": 44546
+ },
+ "theme-bold.webp": {
+  "id": 2227,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-bold.webp",
+  "size": 42078
+ },
+ "theme-dreamsky.webp": {
+  "id": 2228,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-dreamsky.webp",
+  "size": 41940
+ },
+ "theme-ficasso.webp": {
+  "id": 2229,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-ficasso.webp",
+  "size": 48328
+ },
+ "theme-flap.webp": {
+  "id": 2230,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-flap.webp",
+  "size": 44550
+ },
+ "theme-flapi.webp": {
+  "id": 2231,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-flapi.webp",
+  "size": 50218
+ },
+ "theme-kablame.webp": {
+  "id": 2232,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-kablame.webp",
+  "size": 42718
+ },
+ "theme-kablamo.webp": {
+  "id": 2233,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-kablamo.webp",
+  "size": 38964
+ },
+ "theme-kaboom.webp": {
+  "id": 2234,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-kaboom.webp",
+  "size": 40960
+ },
+ "theme-lcd.webp": {
+  "id": 2235,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-lcd.webp",
+  "size": 31028
+ },
+ "theme-lichten.webp": {
+  "id": 2236,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-lichten.webp",
+  "size": 43986
+ },
+ "theme-light.webp": {
+  "id": 2237,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-light.webp",
+  "size": 34586
+ },
+ "theme-nixie.webp": {
+  "id": 2238,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-nixie.webp",
+  "size": 52130
+ },
+ "theme-robrito.webp": {
+  "id": 2239,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-robrito.webp",
+  "size": 48624
+ },
+ "theme-solstice.webp": {
+  "id": 2240,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-theme-solstice.webp",
+  "size": 38266
+ },
+ "filter-none.webp": {
+  "id": 2241,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-filter-none.webp",
+  "size": 42078
+ },
+ "filter-red.webp": {
+  "id": 2242,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-filter-red.webp",
+  "size": 32872
+ },
+ "filter-green.webp": {
+  "id": 2243,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-filter-green.webp",
+  "size": 43556
+ },
+ "filter-blue.webp": {
+  "id": 2244,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-filter-blue.webp",
+  "size": 19046
+ },
+ "filter-bw.webp": {
+  "id": 2245,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-filter-bw.webp",
+  "size": 40796
+ },
+ "el-time.webp": {
+  "id": 2246,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-time.webp",
+  "size": 23358
+ },
+ "el-glucose-digits.webp": {
+  "id": 2247,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-glucose-digits.webp",
+  "size": 16504
+ },
+ "el-temp-digits.webp": {
+  "id": 2248,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-temp-digits.webp",
+  "size": 14122
+ },
+ "el-digit-label.webp": {
+  "id": 2249,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-digit-label.webp",
+  "size": 26014
+ },
+ "el-ampm.webp": {
+  "id": 2250,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-ampm.webp",
+  "size": 2132
+ },
+ "el-ampm-text.webp": {
+  "id": 2251,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-ampm-text.webp",
+  "size": 2722
+ },
+ "el-weather.webp": {
+  "id": 2252,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-weather.webp",
+  "size": 7112
+ },
+ "el-moon.webp": {
+  "id": 2253,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-moon.webp",
+  "size": 1826
+ },
+ "el-glucose.webp": {
+  "id": 2254,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-glucose.webp",
+  "size": 4706
+ },
+ "el-message.webp": {
+  "id": 2255,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-message.webp",
+  "size": 8046
+ },
+ "el-text-fonts.webp": {
+  "id": 2256,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-text-fonts.webp",
+  "size": 37874
+ },
+ "el-text-colours.webp": {
+  "id": 2257,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-text-colours.webp",
+  "size": 49734
+ },
+ "el-graph-glucose.webp": {
+  "id": 2258,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-graph-glucose.webp",
+  "size": 24816
+ },
+ "el-graph-power.webp": {
+  "id": 2259,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-graph-power.webp",
+  "size": 12520
+ },
+ "el-icon.webp": {
+  "id": 2260,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-icon.webp",
+  "size": 15560
+ },
+ "el-wifi-off.webp": {
+  "id": 2261,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-el-wifi-off.webp",
+  "size": 6284
+ },
+ "featured.webp": {
+  "id": 2262,
+  "url": "https://buyfrixos.com/wp-content/uploads/2026/12/kb-layout-featured.webp",
+  "size": 82790
+ }
+}

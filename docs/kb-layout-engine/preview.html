@@ -1,0 +1,337 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Make it yours: the Frixos layout engine</title><style>
+body{margin:0;background:#f4f2ee;color:#222;font:17px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 24px 80px;background:#fff}
+h1{font-size:2.1em;line-height:1.2;margin:.2em 0 .6em}
+h2{font-size:1.5em;margin:1.8em 0 .5em}
+h3{font-size:1.15em;margin:1.2em 0 .3em}
+code{background:#f0eee9;padding:1px 5px;border-radius:4px;font-size:.88em}
+img{max-width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:.9em;color:#555;margin-top:.5em}
+.wp-block-image{margin:1.5em 0;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{border-bottom:1px solid #e6e3dc;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f7f5f0}
+hr{border:0;border-top:1px solid #ddd;margin:2em 0}
+</style></head><body><main><h1>Make it yours: the Frixos layout engine</h1>
+<!-- wp:html -->
+<style>.frixos-screens img{border-radius:10px} .frixos-note{background:#f7f5f0;border-left:4px solid #e0a526;padding:12px 16px;font-size:.92em} .frixos-layouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;margin:1.5em 0} .frixos-layouts img,.frixos-pair img,.frixos-themes img{border-radius:10px;background:#000;display:block;width:100%} .frixos-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:520px;margin:1.5em auto;text-align:center} .frixos-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:1.5em 0;text-align:center} .frixos-themes figcaption{margin-top:.25em} .frixos-elements section{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;padding:18px 0;border-top:1px solid #eee} .frixos-elements section>img,.frixos-el-stack img{max-width:200px;border-radius:6px;background:#000;display:block} .frixos-el-stack{display:flex;flex-direction:column;gap:8px} .frixos-elements h3{margin-top:0} .frixos-elements p{margin:.3em 0 .6em} @media(max-width:600px){.frixos-elements section{grid-template-columns:1fr}}</style>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Two Frixos clocks on two bedside tables don't have to look alike. One can show a big clock and today's weather, the other the clock, a glucose reading with its trend arrow, and a graph of the last five hours. A third, in the hallway, can show how much power the house is drawing. They all run the same firmware. What makes them different is the <strong>layout</strong>: which items are on the 128×128 screen, where they sit, and how they look.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This article shows what layouts can do, walks you through the layout editor, and explains every item you can put on the screen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","sizeSlug":"full"} -->
+<figure class="wp-block-image aligncenter size-full frixos-screens"><img src="img/hero.webp" alt="Five Frixos screens side by side: a plain clock, a weather station, a glucose monitor with a graph, a Home Assistant panel and a calendar clock in nixie digits"/><figcaption class="wp-element-caption">Same clock, same moment, five layouts.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"frixos-note"} -->
+<p class="frixos-note"><strong>About the pictures.</strong> Every screen in this article is drawn from the clock's own images and fonts, the way the clock draws them, and all show the same moment: Saturday 6 June, 10:23 in the morning, 18&nbsp;°C, glucose 112&nbsp;mg/dl. That makes them easy to compare. On the clock itself the picture is projected, so it looks softer and brighter than here.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1. Every Frixos can be different</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Your clock's screen is a small canvas of 128 by 128 pixels. You decide what goes on it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>What to show.</strong> The clock, the weather, the moon, your glucose, values from Home Assistant, stocks, a graph, up to eight lines of text and up to eight pictures of your own.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Where.</strong> Drag each item to any spot, pixel by pixel. Items may overlap, and you choose which one sits on top.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>How it looks.</strong> Fourteen digit themes, six text sizes, your own colours, and a colour filter for the whole screen.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Day and night.</strong> Each clock has two layouts, Day and Night. It switches between them by the room's light or by the hours you set, so the bright, busy day screen can turn into a dim red clock at bedtime.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Keep and share.</strong> Save a layout to a file, load it on another clock, or start from one of the layouts that come with the clock.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>All of this happens in the clock's own web page. You don't need an app or an account.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2. The layouts that come with your clock</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Your Frixos comes with ready-made layouts. Pick one under <strong>Layout → Presets</strong>, press <strong>Apply</strong>, and change whatever you like from there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="frixos-layouts">
+<figure><img src="img/builtin-default.webp" alt="Default layout: weather and moon above a large clock with a sun symbol for morning, and a scrolling message below"/><figcaption><strong>Default.</strong> A large clock with the weather, the moon phase and a sun or moon for morning and afternoon. The line below scrolls your day: greeting, date, temperature, humidity, sunrise and sunset.<br/><em>Needs:</em> a location for the weather.</figcaption></figure>
+<figure><img src="img/builtin-weather.webp" alt="Weather layout: clock with the weather icon, and two columns of weather values below it"/><figcaption><strong>Weather.</strong> A small weather station. Eight text lines show the temperature now, humidity, today's high and low, wind, gusts, UV and rain. The scroller adds pressure and the three-day outlook.<br/><em>Needs:</em> a location.</figcaption></figure>
+<figure><img src="img/builtin-diabetic.webp" alt="Diabetic layout: glucose drop and trend arrow above the clock, and a glucose graph with a green in-range band"/><figcaption><strong>Diabetic.</strong> The clock with the latest glucose reading as a coloured drop and a trend arrow, and a graph of the last five hours with your target range shaded. The line turns red where glucose left the range.<br/><em>Needs:</em> Dexcom, FreeStyle Libre or Nightscout.</figcaption></figure>
+<figure><img src="img/builtin-homeassistant.webp" alt="HomeAssistant layout: clock, and four rows showing room temperatures and power use"/><figcaption><strong>HomeAssistant.</strong> Four rows from your smart home: room temperatures on the left, power use on the right. Two rows have a red background, so the eye can follow each row across.<br/><em>Needs:</em> Home Assistant, with your own entity names.</figcaption></figure>
+<figure><img src="img/builtin-hagraph.webp" alt="HAGraph layout: clock and a one-hour graph of household power"/><figcaption><strong>HAGraph.</strong> The Diabetic layout's graph, fed by any Home Assistant sensor instead. Here it shows the house's power over the last hour, scaled to fit automatically.<br/><em>Needs:</em> Home Assistant.</figcaption></figure>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Most layouts change at night. The Diabetic layout, for example, swaps the bold digits for the thin <em>light</em> theme after dark, and keeps everything else where it was:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="frixos-pair">
+<figure><img src="img/builtin-diabetic.webp" alt="Diabetic layout in its day profile, bold digits"/><figcaption>Day</figcaption></figure>
+<figure><img src="img/builtin-diabetic-night.webp" alt="Diabetic layout in its night profile, thin light digits"/><figcaption>Night</figcaption></figure>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3. Five ideas to try</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>These five screens use nothing but the items that come with the clock. Each one takes a few minutes in the editor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="frixos-layouts">
+<figure><img src="img/showcase-clock-glucose.webp" alt="Two digit displays: the clock on top, glucose 112 mg/dl with a steady trend arrow below"/><figcaption><strong>Clock and glucose, both big.</strong> Add the second digit display (Digit Display (Aux)) and give it a schedule with one CGM slot. Now the time and the glucose reading are both readable from across the room. The scrolling message underneath shows the reading's change and time with <code>[CGM:glucose]</code>.</figcaption></figure>
+<figure><img src="img/showcase-weather-station.webp" alt="LCD-style digits: the clock and, below it, 18 degrees Celsius, with the weather icon and high, low and humidity"/><figcaption><strong>Weather station.</strong> The <em>lcd</em> theme, the clock on top and the second digit display set to Outside Temperature. One text line in light blue adds <code>[high] / [low]  [hum]</code>. Note how the weather icon changes with the theme.</figcaption></figure>
+<figure><img src="img/showcase-calendar.webp" alt="Nixie tube digits, with the day in large yellow text and the date and sunrise and sunset below"/><figcaption><strong>Calendar clock.</strong> The <em>nixie</em> theme and three centred text lines in different sizes: <code>[day]</code> at 16&nbsp;pt, <code>[date] [mon]</code> at 12&nbsp;pt and <code>Sun [rise] - [set]</code> at 8&nbsp;pt.</figcaption></figure>
+<figure><img src="img/showcase-night-red.webp" alt="A thin red clock with a small red moon above it on a black screen"/><figcaption><strong>Bedside at night.</strong> The Night profile with the <em>light</em> theme, the red colour filter and only two items: the clock and the moon. Red light is the easiest on the eyes in the dark.</figcaption></figure>
+<figure><img src="img/showcase-icon.webp" alt="The Frixos logo as a picture to the left of the clock, with Good Morning below"/><figcaption><strong>Your own picture.</strong> Upload a small JPG as an icon (here the Frixos logo) and put it next to the clock. A pet, a family photo or your house number work just as well, as long as the picture is at most 64×64 pixels.</figcaption></figure>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4. Fourteen digit themes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The digit theme sets the look of the whole screen, not just the digits. Each theme brings its own colon dots, and many bring their own weather, moon and AM/PM symbols too; where a theme has none, the clock uses the standard ones. A screen uses one theme at a time, so the second digit display always matches the first. Here is the Default layout in every theme:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="frixos-themes">
+<figure><img src="img/theme-bold.webp" alt="Default layout in the bold theme"/><figcaption>bold</figcaption></figure>
+<figure><img src="img/theme-dreamsky.webp" alt="Default layout in the dreamsky theme"/><figcaption>dreamsky</figcaption></figure>
+<figure><img src="img/theme-ficasso.webp" alt="Default layout in the ficasso theme"/><figcaption>ficasso</figcaption></figure>
+<figure><img src="img/theme-flap.webp" alt="Default layout in the flap theme"/><figcaption>flap</figcaption></figure>
+<figure><img src="img/theme-flapi.webp" alt="Default layout in the flapi theme"/><figcaption>flapi</figcaption></figure>
+<figure><img src="img/theme-kablame.webp" alt="Default layout in the kablame theme"/><figcaption>kablame</figcaption></figure>
+<figure><img src="img/theme-kablamo.webp" alt="Default layout in the kablamo theme"/><figcaption>kablamo</figcaption></figure>
+<figure><img src="img/theme-kaboom.webp" alt="Default layout in the kaboom theme"/><figcaption>kaboom</figcaption></figure>
+<figure><img src="img/theme-lcd.webp" alt="Default layout in the lcd theme"/><figcaption>lcd</figcaption></figure>
+<figure><img src="img/theme-lichten.webp" alt="Default layout in the lichten theme"/><figcaption>lichten</figcaption></figure>
+<figure><img src="img/theme-light.webp" alt="Default layout in the light theme"/><figcaption>light</figcaption></figure>
+<figure><img src="img/theme-nixie.webp" alt="Default layout in the nixie theme"/><figcaption>nixie</figcaption></figure>
+<figure><img src="img/theme-robrito.webp" alt="Default layout in the robrito theme"/><figcaption>robrito</figcaption></figure>
+<figure><img src="img/theme-solstice.webp" alt="Default layout in the solstice theme"/><figcaption>solstice</figcaption></figure>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Day and Night each have their own theme, so you can pair a colourful day with a calm night.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Colour filter</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The colour filter works on the whole screen after everything is drawn. It turns each pixel into a shade of red, green or blue, or into grey, so every item matches. Red is the popular choice for the Night profile.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="frixos-themes">
+<figure><img src="img/filter-none.webp" alt="No filter"/><figcaption>None</figcaption></figure>
+<figure><img src="img/filter-red.webp" alt="Red filter"/><figcaption>Red</figcaption></figure>
+<figure><img src="img/filter-green.webp" alt="Green filter"/><figcaption>Green</figcaption></figure>
+<figure><img src="img/filter-blue.webp" alt="Blue filter"/><figcaption>Blue</figcaption></figure>
+<figure><img src="img/filter-bw.webp" alt="Black and white filter"/><figcaption>Black &amp; White</figcaption></figure>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5. The layout editor in five minutes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open your clock's web page (type its IP address in a browser; the clock shows it on screen when it starts) and go to <strong>Layout</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>The screen.</strong> The big square is your clock's screen, enlarged. What you see there is what the clock will show. Turn on the grid (under <em>Screen settings</em>) to line things up.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Day or Night.</strong> The Day/Night switch at the top picks which of the two layouts you are editing. <em>Copy layout to Night</em> (or <em>to Day</em>) copies the one you are looking at to the other, a good start when the two should be almost the same.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>The palette.</strong> Next to the screen is the palette: every item that is on the screen. Press <strong>?</strong> for a short explanation of each item, and <strong>Add Item</strong> for the ones that aren't on the screen yet, such as a second digit display, a graph, a text line or an icon.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Moving things.</strong> Drag items from the palette onto the screen, or drag an item that is already there. For fine work, select an item and use the arrow keys: one pixel per press, ten with Shift. Ctrl+click (Cmd+click on a Mac) selects several items, so you can move a whole group at once.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Options.</strong> Click an item to see its options: font, colour, background, width, alignment, the text itself, its display schedule and so on. Every item also has a <strong>Layer</strong> from 1 (back) to 5 (front), which decides what sits on top when items overlap, and a <strong>Delete</strong> button.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Screen settings.</strong> This palette entry is not an item on the screen. It holds the settings for the whole screen: the digit theme and colour filter of the current profile, and the grid.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Tokens.</strong> Text can contain tokens in square brackets, such as <code>[temp]</code> or <code>[HA:sensor.kitchen_temperature]</code>, which the clock replaces with live values. The editor lists the tokens under each text field; hover over one to see an example. The full list is at the end of this article.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Apply.</strong> <strong>Apply</strong> sends the layout to the clock and stores it there, so you see it on the real screen right away and it stays after a restart. Under <em>Layout management</em> you can save the layout to a file on your computer, load one from a file, or go back to a preset.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">6. Every item, explained</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="frixos-elements">
+
+<section><img src="img/el-time.webp" alt="The digit display showing 10:23 in the bold theme"/><div><h3>Digit Display</h3>
+<p>The big digits, in the theme you choose. Usually the clock, but its <strong>display schedule</strong> can take turns: the time, your glucose, the outside temperature or any Home Assistant value, each for as many seconds as you like. A schedule with a single Time slot means the clock always shows.</p>
+<p><em>Options:</em> display schedule, show a 0 before single-digit hours, stop the colon dots from breathing.</p></div></section>
+
+<section><div class="frixos-el-stack"><img src="img/el-glucose-digits.webp" alt="The digit display showing glucose 112 mg/dl"/><img src="img/el-temp-digits.webp" alt="The digit display showing 18 degrees Celsius"/></div><div><h3>The digit display taking turns</h3>
+<p>A CGM slot shows the reading with its unit (mg/dl or mmol/l). An Outside Temperature slot shows the temperature with °C or °F, drawn in the theme's own style. A Home Assistant slot shows the entity's value with the unit you type in, for example kW.</p></div></section>
+
+<section><img src="img/el-digit-label.webp" alt="A yellow label Kitchen under the clock digits"/><div><h3>Digit Label</h3>
+<p>A short line that belongs to the digit display, usually right below it. When the current schedule slot has a name, the label shows that name, so you always know what the digits mean (Glucose, Outside, Kitchen). Otherwise it shows its own text, tokens included.</p>
+<p><em>Options:</em> font, colour, background, width, alignment.</p></div></section>
+
+<section><img src="img/el-time.webp" alt="Second digit display, same look as the first"/><div><h3>Digit Display (Aux) and Digit Label (Aux)</h3>
+<p>A second set of digits with its own schedule and its own label. It runs independently of the first, for example glucose here while the main display keeps the time. It uses the same theme as the main display.</p></div></section>
+
+<section><div class="frixos-el-stack"><img src="img/el-ampm.webp" alt="AM/PM shown as a sun"/><img src="img/el-ampm-text.webp" alt="AM/PM shown as the letters AM"/></div><div><h3>AM/PM</h3>
+<p>Shows morning or afternoon next to the clock: a sun and a moon, or the letters AM and PM. It appears only when the clock uses the 12-hour format (Settings), and only while the digit display shows the time.</p></div></section>
+
+<section><img src="img/el-weather.webp" alt="Weather icon: the sun behind a cloud"/><div><h3>Weather</h3>
+<p>An icon for the weather right now, from clear sky through clouds and rain to storms and fog. The icons follow the theme.</p>
+<p><em>Needs:</em> a location in Settings.</p></div></section>
+
+<section><img src="img/el-moon.webp" alt="Moon icon, waxing gibbous"/><div><h3>Moon</h3>
+<p>The phase of the moon, in eight steps from new moon to full moon and back.</p></div></section>
+
+<section><img src="img/el-glucose.webp" alt="Green glucose drop with a tick, and a flat arrow"/><div><h3>Glucose Level and Glucose Trend</h3>
+<p>The drop shows the latest CGM reading at a glance: red when low, green in range, purple when high, and grey when the reading is too old to trust. The arrow next to it shows where glucose is heading, in five steps from falling to rising.</p>
+<p><em>Needs:</em> Dexcom, FreeStyle Libre or Nightscout. Without one, these two stay hidden.</p></div></section>
+
+<section><img src="img/el-message.webp" alt="The scrolling message, starting with frixos: Good Morning Saturday"/><div><h3>Scrolling Message</h3>
+<p>One line of text that scrolls when it is longer than its space, and stands still (left, centre or right) when it fits. Mix plain words with tokens to build your own news ticker.</p>
+<p><em>Options:</em> text, font, colour, background, width, alignment, scroll speed.</p></div></section>
+
+<section><img src="img/el-text-fonts.webp" alt="Six text lines in the six text sizes, from 5 point to 16 point"/><div><h3>Text 1 to Text 8</h3>
+<p>Up to eight lines of text that stay put. Each line can hold tokens, for example <code>UV [uv]</code> or <code>Kitchen [HA:sensor.kitchen_temperature]</code>. There are six sizes, from a tiny 5&nbsp;pt pixel font up to 16&nbsp;pt.</p>
+<p><em>Options:</em> text, font, colour, background, width, alignment.</p></div></section>
+
+<section><img src="img/el-text-colours.webp" alt="Two text lines: white on red, and black on yellow"/><div><h3>Colours and backgrounds</h3>
+<p>Every text item has its own text and background colour. A coloured background behind a value makes it stand out, or marks every other row in a table, as in the HomeAssistant layout.</p></div></section>
+
+<section><div class="frixos-el-stack"><img src="img/el-graph-glucose.webp" alt="Glucose graph over five hours with a green target band and a red peak"/><img src="img/el-graph-power.webp" alt="Power graph over one hour with yellow axes"/></div><div><h3>Graph</h3>
+<p>Draws the recent history of one value: glucose, any Home Assistant sensor, a stock price. You choose how often it takes a sample and how many it keeps, which together set the time span (60 samples every 5 minutes make five hours).</p>
+<p><em>Options:</em> the value (a token), sample interval, number of points, size, automatic or fixed scale, value and time axes, current value, a low/high band with its own colour (the line turns to the warning colour outside the band), thick line, and on/off mode for things like a door or a heater.</p></div></section>
+
+<section><img src="img/el-icon.webp" alt="The Frixos logo as an uploaded icon"/><div><h3>Icon 1 to Icon 8</h3>
+<p>Your own pictures. Upload a JPG of at most 64×64 pixels in the icon's options; it is shown at its own size. Icons are shared by the Day and Night profiles. Pictures with a black background blend in best, because the screen is black.</p></div></section>
+
+<section><img src="img/el-wifi-off.webp" alt="The WiFi-off symbol"/><div><h3>WiFi off</h3>
+<p>Appears only while WiFi is switched off by the WiFi active hours setting, as a reminder that nothing updates until it comes back on. A good spot for it is on top of something that also needs WiFi, such as the weather icon.</p></div></section>
+
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">7. Tips</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Less is more.</strong> The picture is projected and a little soft. A few large items read better from across the room than many small ones.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Use the overlaps.</strong> Items that only show sometimes, like the glucose drop or the WiFi-off sign, can share a spot with items that are always there.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Mind the layers.</strong> A text line with a background colour covers whatever is behind it. If something disappears, give it a higher layer.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Look at the real thing.</strong> The editor is close, but the projected picture is what counts. Press Apply and look at the wall or ceiling before you fine-tune.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Keep a copy.</strong> Before big changes, use <em>Save to File</em>. Loading it back takes a second.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Limits:</strong> 8 text lines of about 95 characters each, 8 icons of up to 64×64 pixels, one graph (60 to 80 pixels wide, 28 to 36 high, up to 100 points), and a scrolling message of about 500 characters. Letters such as ° or é take two characters' worth of space.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">8. All tokens</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tokens work in the scrolling message, the text lines, the digit labels and the graph. The examples use the same moment as the pictures above.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Token</th><th>Shows</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>[device]</code></td><td>The clock's name</td><td>frixos</td></tr>
+<tr><td><code>[greeting]</code></td><td>Good Morning, Afternoon, Evening or Night</td><td>Good Morning</td></tr>
+<tr><td><code>[day]</code> <code>[date]</code> <code>[mon]</code></td><td>Weekday, day of the month, month</td><td>Saturday, 6, June</td></tr>
+<tr><td><code>[time]</code></td><td>The time</td><td>10:23am</td></tr>
+<tr><td><code>[hour12]</code> <code>[hour24]</code> <code>[min]</code> <code>[ampm]</code></td><td>Parts of the time</td><td>10, 10, 23, am</td></tr>
+<tr><td><code>[temp]</code> <code>[hum]</code></td><td>Temperature and humidity now</td><td>18°C, 62%</td></tr>
+<tr><td><code>[high]</code> <code>[low]</code></td><td>Today's high and low</td><td>21°C, 12°C</td></tr>
+<tr><td><code>[3high]</code> <code>[3low]</code></td><td>High and low over the next three days</td><td>24°C, 11°C</td></tr>
+<tr><td><code>[rise]</code> <code>[set]</code></td><td>Sunrise and sunset</td><td>6:02am, 8:51pm</td></tr>
+<tr><td><code>[wind]</code> <code>[gust]</code></td><td>Wind and gusts with direction</td><td>3.4 m/s NW, 6.1 m/s NW</td></tr>
+<tr><td><code>[precip]</code></td><td>Rain in the next hour, and its chance</td><td>0.4 mm (30%)</td></tr>
+<tr><td><code>[uv]</code></td><td>UV index</td><td>6.2</td></tr>
+<tr><td><code>[pressure]</code></td><td>Air pressure and its trend</td><td>1016 hPa ↑</td></tr>
+<tr><td><code>[CGM:reading]</code></td><td>Latest glucose reading</td><td>112</td></tr>
+<tr><td><code>[CGM:glucose]</code></td><td>Reading, unit, change and time</td><td>112 mg/dl (+1 @ 10:21)</td></tr>
+<tr><td><code>[CGM:time]</code></td><td>Time of the reading</td><td>10:21am</td></tr>
+<tr><td><code>[HA:entity_id]</code></td><td>A Home Assistant value; add <code>:attribute</code> for an attribute, <code>.0</code> or <code>.1</code> for decimals</td><td><code>[HA:climate.living_room:current_temperature]</code> → 22.0</td></tr>
+<tr><td><code>[$:symbol]</code></td><td>A stock price</td><td><code>[$:AAPL]</code> → $182.45</td></tr>
+<tr><td><code>[wu:temp]</code> <code>[wu:hum]</code> <code>[wu:dew]</code> <code>[wu:wind]</code> <code>[wu:gust]</code> <code>[wu:pressure]</code> <code>[wu:rain]</code> <code>[wu:uv]</code></td><td>Your own Weather Underground station</td><td>18°C, 62%, …</td></tr>
+</tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Temperatures, wind, rain and pressure follow the unit setting: with °C you get m/s, mm and hPa, with °F you get mph, inches and inHg.</p>
+<!-- /wp:paragraph -->
+</main></body></html>
