@@ -173,11 +173,11 @@ bool fetch_nightscout_glucose(void)
     url_buf[sizeof(url_buf) - 1] = '\0';
     if (base_len > 0 && url_buf[base_len - 1] == '/')
         url_buf[base_len - 1] = '\0';
-    // count=12 (was 2): NS entries are ~250-300 B each and the response buffer
-    // is HTTP_BUFFER_SIZE (4096); 12 fits with margin (the handler discards the
-    // whole response on overflow, so we must not exceed it). Seeds the graph
-    // history; the latest two still drive the current reading.
-    strncat(url_buf, "/api/v1/entries.json?count=12", sizeof(url_buf) - strlen(url_buf) - 1);
+    // count=8: NS entries are ~250-360 B each (Nightscout Pro ~355 B) and the
+    // response buffer is HTTP_BUFFER_SIZE (4096). The handler discards the whole
+    // response on overflow, so 12 lost every reading on larger servers. Seeds
+    // the graph history; the latest two still drive the current reading.
+    strncat(url_buf, "/api/v1/entries.json?count=8", sizeof(url_buf) - strlen(url_buf) - 1);
 
     char api_secret_hex[41];
     // only set api-secret if password is set
@@ -280,6 +280,10 @@ bool fetch_nightscout_glucose(void)
             }
             if (root)
                 cJSON_Delete(root);
+        }
+        else if (status_code == 200)
+        {
+            ESP_LOG_WEB(ESP_LOG_ERROR, TAG, "Nightscout response empty or too large");
         }
         else if (status_code == 401)
         {
