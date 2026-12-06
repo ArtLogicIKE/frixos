@@ -2,8 +2,8 @@
 """Generate the editor icons for the generic Graph widget.
 
 Produces:
-  spiffs/palette-graph.png  - palette tile (matches palette-message.png style)
-  spiffs/default-graph.jpg  - on-canvas placeholder (graph aspect ~ 90x40)
+  spiffs_plain/palette-graph.png  - palette tile (matches palette-message.png style)
+  spiffs_plain/default-graph.jpg  - on-canvas placeholder (graph aspect ~ 90x40)
 
 The geometry mirrors what the firmware actually draws (f-display.c) for the
 default 80x36 widget with both axes on: a 17px label gutter left of the Y
@@ -15,7 +15,7 @@ Run: python tools/gen_graph_icon.py
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-SPIFFS = Path(__file__).resolve().parent.parent / "spiffs"
+SPIFFS = Path(__file__).resolve().parent.parent / "spiffs_plain"
 
 BG = (10, 14, 18)
 AXIS = (120, 120, 120)

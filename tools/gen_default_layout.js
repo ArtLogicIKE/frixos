@@ -1,4 +1,4 @@
-// Generates spiffs/Default.layout by running the screen editor's OWN default
+// Generates spiffs_plain/Default.layout by running the screen editor's OWN default
 // layout code (cloneScreenDefaults -> prepareScreenLayoutForExport), so the
 // preset is byte-identical to what the editor's old "Restore default" produced
 // and what saveScreenLayoutToFile() would download. Run: node tools/gen_default_layout.js
@@ -7,7 +7,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.resolve(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'spiffs/js/screen-editor.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'spiffs_plain/js/screen-editor.js'), 'utf8');
 
 // Minimal browser stubs. The default/export/encode paths only touch `window`
 // (settings absent -> they fall back to the same 'bold'/0 defaults baked into
@@ -55,6 +55,6 @@ if (bytes !== expected) {
   process.exit(1);
 }
 
-const out = path.join(root, 'spiffs/Default.layout');
+const out = path.join(root, 'spiffs_plain/Default.layout');
 fs.writeFileSync(out, json + '\n');
 console.log(`Wrote ${out} (${json.length} chars, encodes to ${bytes} bytes OK)`);

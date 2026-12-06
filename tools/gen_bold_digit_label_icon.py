@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-SPIFFS = Path(__file__).resolve().parent.parent / "spiffs"
+SPIFFS = Path(__file__).resolve().parent.parent / "spiffs_plain"
 SRC = SPIFFS / "bold.jpg"
 OUT = SPIFFS / "bold-digit-label.jpg"
 

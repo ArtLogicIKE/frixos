@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Upload SPIFFS files to a Frixos device via /api/ota (non-firmware files)."""
+"""Upload SPIFFS files to a Frixos device via /api/ota (non-firmware files).
+
+Uploads from the built spiffs/ tree, where web files are .gz (run a build first)."""
 
 from __future__ import annotations
 
@@ -15,10 +17,10 @@ SPIFFS_ROOT = Path(__file__).resolve().parent.parent / "spiffs"
 
 # Upload only web UI assets (skip large images unless requested)
 DEFAULT_PATTERNS = [
-    "index.html",
-    "css/*.css",
-    "js/*.js",
-    "i18n/*.json",
+    "index.html.gz",
+    "css/*.css.gz",
+    "js/*.js.gz",
+    "i18n/*.json.gz",
 ]
 
 

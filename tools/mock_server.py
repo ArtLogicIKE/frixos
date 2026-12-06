@@ -7,12 +7,12 @@ import struct
 
 app = FastAPI()
 
-if os.path.exists("spiffs/css"):
-    app.mount("/css", StaticFiles(directory="spiffs/css"), name="css")
-if os.path.exists("spiffs/js"):
-    app.mount("/js", StaticFiles(directory="spiffs/js"), name="js")
-if os.path.exists("spiffs/i18n"):
-    app.mount("/i18n", StaticFiles(directory="spiffs/i18n"), name="i18n")
+if os.path.exists("spiffs_plain/css"):
+    app.mount("/css", StaticFiles(directory="spiffs_plain/css"), name="css")
+if os.path.exists("spiffs_plain/js"):
+    app.mount("/js", StaticFiles(directory="spiffs_plain/js"), name="js")
+if os.path.exists("spiffs_plain/i18n"):
+    app.mount("/i18n", StaticFiles(directory="spiffs_plain/i18n"), name="i18n")
 
 # Settings storage (mock)
 settings = {
@@ -39,7 +39,7 @@ settings = {
 
 @app.get("/")
 async def read_index():
-    with open("spiffs/index.html", "r", encoding="utf-8") as f:
+    with open("spiffs_plain/index.html", "r", encoding="utf-8") as f:
         return HTMLResponse(content=f.read())
 
 # Like the firmware: secrets are never returned, only flagged as stored in "secrets_set".
@@ -100,7 +100,7 @@ async def get_files():
 
 @app.get("/i18n/language_{lang}.json")
 async def get_i18n_language(lang: str):
-    path = f"spiffs/i18n/language_{lang}.json"
+    path = f"spiffs_plain/i18n/language_{lang}.json"
     if os.path.exists(path):
         return FileResponse(path)
     return JSONResponse(status_code=404, content={"message": "Not found"})
@@ -159,7 +159,7 @@ async def get_timezone(location: str = None, lat: str = None, lon: str = None):
             return JSONResponse(status_code=404, content={"message": "Timezone not found"})
     if not iana:
         return JSONResponse(status_code=400, content={"message": "Missing location or lat/lon"})
-    path = "spiffs/timezone.txt"
+    path = "spiffs_plain/timezone.txt"
     key = iana.replace(" ", "_")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
@@ -178,7 +178,7 @@ async def get_language_legacy(lang: str):
 
 @app.get("/{filename:path}")
 async def get_static(filename: str):
-    path = f"spiffs/{filename}"
+    path = f"spiffs_plain/{filename}"
     if os.path.exists(path):
         return FileResponse(path)
     return JSONResponse(status_code=404, content={"message": "Not found"})

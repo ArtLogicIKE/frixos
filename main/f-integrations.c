@@ -482,7 +482,8 @@ static bool ha_client_ensure(void)
         .buffer_size_tx = 512,
         .transport_type = HTTP_TRANSPORT_OVER_SSL,
         .crt_bundle_attach = custom_crt_bundle_attach,
-        .tls_version = ESP_TLS_VER_TLS_1_2,
+        // Offer TLS 1.3, accept 1.2: HA's Modern SSL profile is 1.3 only (issue #235).
+        .tls_version = ESP_TLS_VER_ANY,
         .method = HTTP_METHOD_GET,
     };
 
@@ -800,7 +801,7 @@ static void graph_backfill_from_ha(const char *entity, const char *path, uint16_
         .buffer_size_tx = 512,
         .transport_type = HTTP_TRANSPORT_OVER_SSL,
         .crt_bundle_attach = custom_crt_bundle_attach,
-        .tls_version = ESP_TLS_VER_TLS_1_2,
+        .tls_version = ESP_TLS_VER_ANY, // TLS 1.3 or 1.2, as for the HA value fetch
     };
     esp_http_client_handle_t client = esp_http_client_init(&config);
     if (client)
