@@ -164,8 +164,17 @@ static void parse_display_schedule_into(display_slot_t *out_slots, int *out_coun
             cJSON *e = cJSON_GetObjectItem(slot, "e");
             if (cJSON_IsString(e) && e->valuestring[0] != '\0')
             {
-                strncpy(s->entity, e->valuestring, SLOT_ENTITY_LEN - 1);
-                s->entity[SLOT_ENTITY_LEN - 1] = '\0';
+                /* Accept the message-token form too: [HA:sensor.temp.1] -> sensor.temp.1 */
+                const char *ev = e->valuestring;
+                size_t len = strlen(ev);
+                if (strncmp(ev, "[HA:", 4) == 0 && len > 5 && ev[len - 1] == ']')
+                {
+                    ev += 4;
+                    len -= 5;
+                }
+                if (len > SLOT_ENTITY_LEN - 1) len = SLOT_ENTITY_LEN - 1;
+                memcpy(s->entity, ev, len);
+                s->entity[len] = '\0';
             }
             else continue; /* HA slot with no entity is useless */
         }
