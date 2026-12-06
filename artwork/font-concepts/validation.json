@@ -1,0 +1,975 @@
+{
+  "asset_checks": [
+    {
+      "path": "waterlight\\assets\\waterlight-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "19190bbe2a057a4563bb908c000ea19d638353716ff69a7abf6381843bb23e0e"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "7b1c8113dd8b9d3532aa2fb84cd913dcce06dedb8624588a63bd25ce2621231d"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "39f9d02b679ebb56f745b45038769074994386abce18dcdadcf4cb560924c8b9"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "e8f4ca8e3657b1bc7a13d95fdb7db357c14455dab3890dfe02ed659e41277c06"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "ada51d13419cfdc8decf451e3e20fe233f43e347518f97bfc7d3278b80694cf1"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "74940d098a9ac68e1562394008433d5acb548f6c35e6aa3a3b091df49f862d9f"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "46a96fee635608d15f82ab9fc3476526d4aa5b4cfd1f0daf9d85c914df6d3f8b"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "0bb91e23cfbcdfb882b029a2f329fea5603b336cdf8d581da546d1b42b8a66b7"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "27b2dbc1de3f0e040e2a5bd3a26b71ff737913cee401c4de7eb651057e378600"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "49582606d24794b11bda747f8ead5cbc472eec6245494c01acb1f8da838582ab"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "d0a3a06bf2bc6d5d710ad57d6286b561b0181f002569e10f498fe70bc6bcaaa0"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "eb98e1939a321aad5cf72ffc9018e3b90b3bc52192b169961d15a0580d7729a1"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "e320131fead76fdf8e0a1330e7707cf2bdaa67d034be8e88cfe43cfc3eb95794"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "3afdb235ffea4fd682d6f58b3c2fb81ac3fe77c4205c61f7d00d048c589f6340"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "2310bc7480bfa51128a14f9597a6ef0b274cbd45625830685434162d16fdba10"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "ccb5937d2ec4c5f295ffb1e2d7c2ae09c8b6e96baa8d06bc3f1957344eb50546"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "66f9672c4854a5851406b50307274efb11568a1e7d0985246da70d35c32beb57"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "7078bdc03e358a745826951c1fadf0b7faf6d3831d43abd5df0ca09800b4f189"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "84453f4b69a00054fee92cb0a2ccb03dbaecdcdc230ab1063ff00585db790588"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "670bfa8903f23cd184e12871013014cf7ca04ccc1d0fd755d0ac112d1690774c"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "4c2620101a7db045984ec7513e3f76072db0115074fb1cf1b6a7789538aa2eba"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "3ae94967951f05e7740f4142791e4e51a033addee2ad3076106c63eee301cdba"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "26132e8b0ae983e29983ef5d7e095975e50dc78df4753c74c2926d3a7dbfb3cc"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "6b15d00fc6175bf945403f53445a40977b0b6d4d59cb9ecfdc141c2e32f74dfb"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "a27f5ef4a3fd34d7cdd3eb6d0868b9e979e4a763e28e7a193f5ecb078a74202c"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "c4f13a50696d56f47f9e0ed2f3ca4069a2b4e0e4ec7046d662e5e0879142d664"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "c54db725388f85763f79c884bce3d3283cbad3dc549be206d44d71782f34b1ce"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "d5a19f4133cf0d55db2a834fe6fce88b7a86d4f278e0656e90f92e206264603d"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "4e2b02c7f7c712c91286956d1a9a7f339d0af8ff709c036fc52f1a2afcb4aa0e"
+    },
+    {
+      "path": "waterlight\\assets\\waterlight-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "4e74e7a8b398dc72463664039b5b6e15288bf74a4b592e20ca3378bed7eaa0c7"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "206d8fa155e49194086251f85986f9671dbd54bcead02c06383f7c45618d007d"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "46e1b07829c49c55bc96e99d3fa3de6458ddbc779d97616eda7538e6ecb09255"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "f7c8a5a4ac91b05e90f2653fe0053e9a918351f8b1ce7ee8140bcc98edbc4d0c"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "38a9b8d20735aa303c448e5570acc4ea2e8534a265b3bbe91bab0d4d2a1fb40c"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "9934f00d703dfd1737eaca7e32bff11324acbb33c225646c58d53f27ca0f5104"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "43d77e4381c398a07688e9d6941b844e41c7615dd3ae550ad8fbc62e82078fb9"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "27be658ab1a5fb80de81ef44dd23488dff15bbd99e57fb4e6857d6bb9c5ff8e1"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "366bf3f27f85623cf582499c4e0a336b50b188ea99e8ce23427bda42d7d45b58"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "ab56f6d5e6891a5f17bb912da06e63aacbef170335370b25a1cd0acc4ae71f68"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "f3983ee507e7c97c6c04b9c48cac1da49fcd59149f64421ed653568d984bd1a3"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "e5c0e7a335c2adb5e5d5bda2d84f37c57b4c3f18ad6c23c870ccc660f31b36d6"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "1145020bc77de9cd3e64c4feec0fe9bbd1e06c44c845b6afdff57dee6292ef0b"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "c2ebc96113308134063982e4c44cc22e3a252dd2337b02507d3996e918087b0a"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "1d213726a98d8f264b584fa59da7d849dd10d77e37fd5197373a9a065dce053b"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "e6c35b9288297b3b183cd81252d5e07e35a84d1300694875662b1ba3c1240a87"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "575f027ec09254091287e30e8db74aa05eed95d59ef0fc2d5030acbe77673b34"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "86de9380439b711cb0c3a2f42f1c3f78a1b93992182873adfc3828d85a922577"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "6930e3eb2104f764b226b49eb87ca84aee6d2715daadc06fc8e0d314a277dfd6"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c5de5d9eb81d0863a0cc84a9433ba5fcc4b566c7a5e4d601b23af72fe4014761"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "1ede69fad1505c44d4a4d8202c608921971a5302b6ffcdf99013a5b0d6996735"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "166dfa4a8e44bd1f8a7645b990b85e401bc642b93595b569b2e9f110ea038c00"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "add2536a94cb7f80e0185b6fe7e53582bf3cf596b10f79e9b04134ea9b28f153"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "6046cdf812b295123a121672d7412c6dea61b96a952665c0c9574cbca2aa6255"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "aec81dd1971089182c7919bf1e62699a949f49511828d985b72122455f6e3161"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "3cdaf961ee4c185e236348873eda1bb1bd73663692335fd59061289cafc31c9a"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "70b50ece2a5e9c672a7e93422d15bc28259e2778d67d4402159c683323a177fc"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "62cf67863196ab09d74d26f0bbd6e177ef1b644bb4380705e54fc22afc6faf75"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "6cb1aaf3eb90d3c46d5126716ebbb847a516582db4a4e4636c1ad352d3bcd972"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "b53001666ea3e7c7755a0c212d1d4d2f245dd3dff576f107c2a9447c66d2e681"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "6cf16645ff336a65d5c2944a491cfb783c20d1cb4f66648eefbadc9dc61307ed"
+    },
+    {
+      "path": "orbit\\assets\\orbit-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "df76fba36403d1724988b714a0e3dec6fdb1c49fd8ea0c973a646777ba2ec9a0"
+    },
+    {
+      "path": "orbit\\assets\\orbit-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "74554b5738f72205360e00118280aae1598bff69ab794b8ce4967be639a71b81"
+    },
+    {
+      "path": "orbit\\assets\\orbit-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "eb6bf1899828be0f1813089217450d9ea5b23fa5cbcc332fb1b7f58b45eba7b3"
+    },
+    {
+      "path": "orbit\\assets\\orbit-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "7f71beaf6701b9399d59aa99ee38e73e81a9d365d997a121da4cae1976588a4e"
+    },
+    {
+      "path": "orbit\\assets\\orbit-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "9ba2dab9bedf1d428d0c6955270ebdcc87da14afc4895c97596904915d2ed2fa"
+    },
+    {
+      "path": "orbit\\assets\\orbit-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "2754ccc53d2c87e491c8a6e7aa024067667161bd404efba42d00a86896223c45"
+    },
+    {
+      "path": "orbit\\assets\\orbit-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "28e3575bd7388137dec5855232f629b682f496b6837fc0d16d683ddafd846419"
+    },
+    {
+      "path": "orbit\\assets\\orbit-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "3f70faa7df841915fffb1e15b2be89f713a017dd0d367e03f5697e77617e9c9f"
+    },
+    {
+      "path": "orbit\\assets\\orbit-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "3ec8be44ac05f46f1bc33186f1ecfc6ab6e018e31b0639af0d16fb82dfa2113f"
+    },
+    {
+      "path": "orbit\\assets\\orbit-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "55adc5d12d4204bf1440cb4501bb713f856061abd3201f193fccc1d19dca90e0"
+    },
+    {
+      "path": "orbit\\assets\\orbit-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "6a94c00cc5b0aac69ca9afe42ddc7bfc5a796a075ad4d12c7f392099693b6327"
+    },
+    {
+      "path": "orbit\\assets\\orbit-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "50249cbfa8f1d0d63b7743d9457cab37f5e13f20f02e3f8149ef669f144ccc45"
+    },
+    {
+      "path": "orbit\\assets\\orbit-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "1d7ead17857750d6f73e97d550d55f42d17ebe35082e0ad4d0118e890280746d"
+    },
+    {
+      "path": "orbit\\assets\\orbit-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "e74c2c72d9d5a9909331142952f15e6908d10b3f8d92582228090e2cb81adb2d"
+    },
+    {
+      "path": "orbit\\assets\\orbit-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "4c8de785d50f8ccf7a4835fca027dea58fc5ebe63af5fc235abcd6f99f8168b7"
+    },
+    {
+      "path": "orbit\\assets\\orbit-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "ddfcf3fd67e339c2d94bb80b59bce9e298d78578ae98555b22ffa7bb7cb10a0f"
+    },
+    {
+      "path": "orbit\\assets\\orbit-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "e5302166d90c84028163ffce416ec89cb115f68a6584ab2431dc5465d8930acf"
+    },
+    {
+      "path": "orbit\\assets\\orbit-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "129e93439074968b3e169014f359efabea556d34d3dadcc1575979461f996b3f"
+    },
+    {
+      "path": "orbit\\assets\\orbit-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f478e38357fa12e6ca4a0860a50e1baed5c1bb6b79d34de930fdf52ece11db1a"
+    },
+    {
+      "path": "orbit\\assets\\orbit-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "2cabc2544d4f99a02346a91f928aa6c9ce6cbe768edfc2684db91ba919d733f8"
+    },
+    {
+      "path": "orbit\\assets\\orbit-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f28298ea856353df479a9dd5907d57e0f1df6f016574249c1f0615d056423320"
+    },
+    {
+      "path": "orbit\\assets\\orbit-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "6e23522cfa611b531df74ed03b5129e054e95fb3434a512504ac03d410cf0e6d"
+    },
+    {
+      "path": "orbit\\assets\\orbit-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "ecfc569563fa3614ea22cc42a38a00473cde19cdc36fb212802dc6b757d50c09"
+    },
+    {
+      "path": "orbit\\assets\\orbit-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "f67ceb4333caa14e4afbf9a70e16cc2d80a3820cd692f518ef69cb2944f25824"
+    },
+    {
+      "path": "orbit\\assets\\orbit-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "eb3beca8d9bbae034d344a84feabe9bfd7f6a79c075777c20f8006ed593966a1"
+    },
+    {
+      "path": "orbit\\assets\\orbit-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "eb19f6bd316ed804b4743d3c5c291f1a5c8ca17131038a278a19d41b9d104231"
+    },
+    {
+      "path": "orbit\\assets\\orbit-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "4cbbc3cdc3b1b253f49136e9b850f55c159035cd2d38c84650a2b2e7d9af691c"
+    },
+    {
+      "path": "orbit\\assets\\orbit-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "cb3c8d388993347768c05a740708bd8c4a78e7cc67487fe86df90933a32db8fb"
+    },
+    {
+      "path": "orbit\\assets\\orbit-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "254eb15798be099b4f032eec26dd1e58484c68adef50e713952bf548bf951b2a"
+    },
+    {
+      "path": "orbit\\assets\\orbit-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "0e8142f127fe18a1f2d2c2287d6f000b7d104db024d88dd446442fcb25cac315"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "d8ceeeaad11d1a7e67cf029578ab76d87eb861b8caab460a8743c753f42b80ce"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "fe74da5a971d73bfb068ef210743ebfbe3a62e04d1fe8a739197b7dc663bfd5a"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "1a2fdefae6bbac8984455973678da45adec9e7480e054256ffa7cdb0b809ccce"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "f238f8bf01c87106621c7df913283fce265ee437bfe2f03be182d3d704ff365b"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "ffd7c0e27b43c5f30b119695484f11d70878802637e1aed45b389d9286f96dae"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "83d0ab876fd618f8467bb45ac953961ef65a6b5b149b0729d532ca32ac03da6b"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "573bd1b00a556f697ed08b940cc328e7cd088668bb9251d909c41288c5f37e44"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "cd5f7445392a12aa0fef780aa2ef49a9ab419506c7176ebfeb4952d5e9b395b1"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "d67a0859ce5fd2e3aca83b5ebba5adf6407132db08edd35972b3a2c5c37aa371"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "5f806b1ec82625e6550bfe212ec4f45d43e8e7c422809ddd108b1fb00ce9d425"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "89db67abce1679bab7df5d21de57e8e20ea93a95a634f8832aa8e8d9f1380c37"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "86ac9f020d2835370034bfa4cef454de675b4b57c6544f1b25b73bfd8ff76cee"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "f70a13730649eaa9d87df3932791fd955992fc7cecb64b54916053974f5e88f6"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "bafc526bd4b044645e147cf6aa85641e7c0712e906377d572db4cf658763b42b"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "647f5de54b9cb27fd80e4761c085c544f22e15db4f72ceab69d7f341f932f869"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "cca920ed04a20295da9f44c6e80dde964996ef62104ed303e1ff0d14cc02afb9"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "413763c439b3e0ce0bc02c21467d4146cb30622e9305f311d6a8393eb07e55c6"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "2d56956c0feb61939381d486517eae88680345804a9ec3239d21ca87a707eca7"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "bd3c9790f184e1c022c7569dc6456bfc863b7f724bff9895d197e3f9c923a6da"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "2461dd739ff539193536f41f2f3b801c31c9f1f1b2a097ff957200f3a67fa8d0"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "a7dedbd2a904e61abb7f66cb8105165e223c7ccbf4d07b8e1831dc87d7279795"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "eda3b8983b752b40fbad733fc6e6ee21ed797c10c43f1a558c25689cdaab814e"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "1f3a5a607dba1f7e775e681e49fe8ec83ea19f14abb18c482b59a52db8bcec15"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "139a4c2fde92029bcbe3b4a9596751324915f2970fab86528c0469a85d2a6add"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "db0838e1e06809d1673757a5c5802eeeb62420edda71db0442cae6e05b7babc6"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "3027926c20c0eade5ba2045d453f8895944407b383c2c0d4c5c2e3dfeda08997"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "7f466b81cb8c363f8d406bd4c244a7683cffd54a7fbe3889eea394df2497e9e1"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "7bcd7e80f0b6775f0d40919f5705bacf2fc36e2e9a8f8dc040626a04dddcc724"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "0c3938ff148f1d7a37326b810ea7fc794ab19355dcbeaa2aaee40c626362438f"
+    },
+    {
+      "path": "tide-ink\\assets\\tide-ink-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "9c4f700dc837fd4a3abe18853cb42c0641a6666284b178d56f187613da8c256f"
+    }
+  ],
+  "native_scenes_checked": 12,
+  "weather_order": [
+    "clear",
+    "few-clouds",
+    "scattered",
+    "overcast",
+    "rain",
+    "thunder",
+    "snow",
+    "fog"
+  ]
+}

@@ -1,0 +1,398 @@
+[
+  {
+    "font": "bold",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      0,
+      0
+    ],
+    "degree_hole_luma": [
+      0.0,
+      0.0
+    ],
+    "original_sha256": "8edf7d4a1fb67fd78e19a58e4169477be8e2559473cebc90c654299b435d09f4",
+    "refined_sha256": "54d6d8fae2973a99a3e080af3ec72abca74e8795283ebe86c85c6692c9c5a95e",
+    "changed_pixels_per_cell": [
+      436,
+      335,
+      388,
+      430,
+      385,
+      423,
+      439,
+      375,
+      433,
+      428,
+      158,
+      417,
+      377
+    ]
+  },
+  {
+    "font": "default",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      0,
+      0
+    ],
+    "degree_hole_luma": [
+      0.0,
+      0.0
+    ],
+    "original_sha256": "8edf7d4a1fb67fd78e19a58e4169477be8e2559473cebc90c654299b435d09f4",
+    "refined_sha256": "54d6d8fae2973a99a3e080af3ec72abca74e8795283ebe86c85c6692c9c5a95e",
+    "changed_pixels_per_cell": [
+      436,
+      335,
+      388,
+      430,
+      385,
+      423,
+      439,
+      375,
+      433,
+      428,
+      158,
+      417,
+      377
+    ]
+  },
+  {
+    "font": "light",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      0,
+      0
+    ],
+    "degree_hole_luma": [
+      0.0,
+      0.0
+    ],
+    "original_sha256": "944f37325091141f91be10244926f4c777bae9620bd80267671faa0c85da9114",
+    "refined_sha256": "5887d25262e19b2a7ec73d2277d98a24894e6ab965f7137ca514a9318a9a5e96",
+    "changed_pixels_per_cell": [
+      434,
+      286,
+      379,
+      444,
+      438,
+      432,
+      457,
+      328,
+      457,
+      445,
+      140,
+      374,
+      316
+    ]
+  },
+  {
+    "font": "lcd",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      0,
+      0
+    ],
+    "degree_hole_luma": [
+      0.0,
+      0.0
+    ],
+    "original_sha256": "06c76967e303b5d2424607c8133ccd3cc2059bd0efa22c2fb7cbd6b7d6b3bd7e",
+    "refined_sha256": "843f1bf221ed4f88cbd790c0becff1931e03e7ee7ec19c4ed240da6bc0e8e441",
+    "changed_pixels_per_cell": [
+      399,
+      381,
+      376,
+      379,
+      327,
+      370,
+      384,
+      271,
+      409,
+      388,
+      183,
+      395,
+      385
+    ]
+  },
+  {
+    "font": "nixie",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      20,
+      18
+    ],
+    "degree_hole_luma": [
+      5.6824,
+      5.9724
+    ],
+    "original_sha256": "a4250e1bb2205d57de4190b083380a890eea8416825eeed19d61cec181006445",
+    "refined_sha256": "7726ca485123773b9182ee1914dee513838800d877726ceaf0f5831e0771ea70",
+    "changed_pixels_per_cell": [
+      275,
+      186,
+      272,
+      301,
+      283,
+      290,
+      261,
+      230,
+      332,
+      263,
+      648,
+      648,
+      648
+    ]
+  },
+  {
+    "font": "ficasso",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      1,
+      0
+    ],
+    "degree_hole_luma": [
+      1.0,
+      0.0
+    ],
+    "original_sha256": "42fca6f635156d6f8e0f7555f5b912c87ad14a685ec0f2e55f5a094a95165e3d",
+    "refined_sha256": "74ba1f3a628e5f08d3836f6783524a681be9034d89b895556c78928651c7e58b",
+    "changed_pixels_per_cell": [
+      602,
+      577,
+      551,
+      585,
+      528,
+      621,
+      627,
+      520,
+      627,
+      573,
+      335,
+      534,
+      521
+    ]
+  },
+  {
+    "font": "lichten",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      1,
+      0
+    ],
+    "degree_hole_luma": [
+      1.0,
+      0.0
+    ],
+    "original_sha256": "1a36884224318c51d1bcb8c37f5f2d107eaa8228483c6af39f787b88561636b1",
+    "refined_sha256": "52013d9d6c1902938ae2390524b562354befb84abf51e6f3208f0cb815aed8a4",
+    "changed_pixels_per_cell": [
+      425,
+      484,
+      508,
+      470,
+      486,
+      468,
+      468,
+      481,
+      479,
+      456,
+      325,
+      527,
+      485
+    ]
+  },
+  {
+    "font": "robrito",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      1,
+      0
+    ],
+    "degree_hole_luma": [
+      1.0,
+      0.0
+    ],
+    "original_sha256": "c64ebf69fc687dae9236ff429a99d26f91f32de9349d02d7893c384ccf8192cf",
+    "refined_sha256": "36c0595eedc218b0b3c6f00715a1d26103dc691fe0cce772025e49cab8888b3f",
+    "changed_pixels_per_cell": [
+      488,
+      493,
+      460,
+      441,
+      511,
+      455,
+      528,
+      497,
+      533,
+      468,
+      313,
+      530,
+      512
+    ]
+  },
+  {
+    "font": "kablame",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      1,
+      0
+    ],
+    "degree_hole_luma": [
+      1.0,
+      0.0
+    ],
+    "original_sha256": "670fb9edc8dbfcd3916f8596cd644c819d7c1a494a015ac25c68356010c174f5",
+    "refined_sha256": "557492f91002389f6f9f10150627497c6aa23472baa1bab4ff110908870ab6ff",
+    "changed_pixels_per_cell": [
+      588,
+      451,
+      575,
+      479,
+      488,
+      563,
+      470,
+      541,
+      578,
+      444,
+      251,
+      528,
+      495
+    ]
+  },
+  {
+    "font": "kablamo",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      0,
+      0
+    ],
+    "degree_hole_luma": [
+      0.0,
+      0.0
+    ],
+    "original_sha256": "645d4d5c79f28a72e762cf137b6a1cb8a4cdc55291711aabb1a5f3acc3593f9f",
+    "refined_sha256": "26811ffbbe8701e4202ed4ec1f84e451aefe6ecd9c7151c4097cf7877bbd9b02",
+    "changed_pixels_per_cell": [
+      440,
+      407,
+      426,
+      413,
+      404,
+      419,
+      399,
+      400,
+      458,
+      449,
+      188,
+      427,
+      368
+    ]
+  },
+  {
+    "font": "kaboom",
+    "size": [
+      234,
+      36
+    ],
+    "cell_size": [
+      18,
+      36
+    ],
+    "degree_hole_peak_rgb": [
+      1,
+      0
+    ],
+    "degree_hole_luma": [
+      1.0,
+      0.0
+    ],
+    "original_sha256": "345a267f1adb692ee9815da87c7fab2acfc810a1fbaefaff9e25c93adcb37d74",
+    "refined_sha256": "e3c3e3f3b68d2fa610f2fef79813aa3a1e3cab80c0298e1908573c9934ccf766",
+    "changed_pixels_per_cell": [
+      609,
+      542,
+      470,
+      451,
+      605,
+      579,
+      558,
+      553,
+      519,
+      486,
+      304,
+      530,
+      497
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "sizes": {
+    "font": [
+      234,
+      36
+    ],
+    "weather": [
+      256,
+      22
+    ],
+    "moon": [
+      112,
+      14
+    ],
+    "trend": [
+      60,
+      14
+    ],
+    "ampm": [
+      20,
+      24
+    ],
+    "ampmtext": [
+      20,
+      24
+    ],
+    "dot": [
+      4,
+      4
+    ],
+    "units": [
+      24,
+      24
+    ],
+    "wifi-off": [
+      20,
+      20
+    ],
+    "settings": [
+      32,
+      32
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "glucose": [
+      56,
+      20
+    ],
+    "graph": [
+      180,
+      80
+    ]
+  },
+  "sha256": {
+    "flap-font.png": "baed102cbda26b962a4c0560e7cf24f60cb90c0fd3fecd66f7cfcdd22411e94a",
+    "flap-font.jpg": "d2d437e2bf5304efe53e7184a335a88796b10ec46cfcdedfdfed25f7507ae1aa",
+    "flap-weather.png": "b78d1fc467e03efd7ba12fead1204704f913f283dea2196cfe516992737fbeae",
+    "flap-weather.jpg": "2eed30a8bbc6108e0068abcb9579cb5dbdbd35281b8999c9db9f895dcfd73d1a",
+    "flap-moon.png": "6557d560f62ca4e5f1c18736565df0b6537c0f7c073f08939d7d37f333b2f125",
+    "flap-moon.jpg": "032f9b827bf46ec15bc53cdfbd97bf09eab23c916a12f2f7829cb224ede652ab",
+    "flap-trend.png": "20f5f8b6a34b6e325775b5c00acfeabd166d619ef2d0c0ee23cc954afc7997ee",
+    "flap-trend.jpg": "d438d6de532728cc83218d9101f8b7ce59bd2e43befdb8f10cb584647743e13f",
+    "flap-dot.png": "b176af56b65ec299282ca98017e37d0a7336527dbac0f65c2c97538119596c7d",
+    "flap-dot.jpg": "43aa1fe2bdabc6ae7fe738b233397e3a2e1c069cf84f3a454966be0f4146db5e",
+    "flap-ampm.png": "e40a1ac06d75f7b150f9221aa21f5a1df6e73789abf728f670fd0a42360a0900",
+    "flap-ampm.jpg": "06ce67c0375aacce9ed336b7e52d7c6083e6c5d3a544cce2381d2d13a77c08e1",
+    "flap-ampmtext.png": "86ef1d5eb6ecafb6b60bdaf7d76d634d32d884c8d2304adf9dfc44b9553716d5",
+    "flap-ampmtext.jpg": "50e29b053ef39d0b8699ac598d3e24e150a27a095b7d55e38cb2b70121fb9edd",
+    "flap-units.png": "50d4209eb1aff6954d620a06682a8b37cd41f664745a5ca23edee4408219b69c",
+    "flap-units.jpg": "62c39fa31da660b270154364fe052f7b712bcd6ffdba91ece440c9672ef36b19",
+    "flap-wifi-off.png": "81889c7d78b506913c6d9b2828bf8f45d18f2ffe135700541c59fa32f1263866",
+    "flap-wifi-off.jpg": "204104bd5bb4de1623ade72203edafadf25efc1511e72709ef0e1421039d08a2",
+    "flap-settings.png": "b181d5122162f3bc9c5b082fdd10b6349a815d120aa3ce317a82de0b19bf2355",
+    "flap-settings.jpg": "6466f3739794373c77b1bbd43856c3bc17713d1692d577c414458c890ac61152",
+    "flap-grid.png": "e0b9b557b87d83d7a2f734129ae9e615a4231de103783a634211ca6b2c427fd6",
+    "flap-grid.jpg": "21d7c9c933ce3f41a56d49dd0f1c17fafa3e86795ed4ab7e8a94404aba68b0f8",
+    "flap-glucose.png": "75c577dbd7eb574efcc50f3355db7a232077c11ac3f837b629d719dfb48b1405",
+    "flap-glucose.jpg": "4fd61d24ad80bf3f4991e7ff5fc07b8d24670cf77cdad9005c77efa07f3a84a7",
+    "flap-graph.png": "a774d73223f62db9a7b5d393dfc250a75cf7ae8c9688ca9211c5361bbe3d0e44",
+    "flap-graph.jpg": "5295f45774c797cccfcb3a84a424865c487c9d6a28679871ad06259c76e19f89"
+  }
+}

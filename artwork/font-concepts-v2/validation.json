@@ -1,0 +1,975 @@
+{
+  "asset_checks": [
+    {
+      "path": "dreamsky\\assets\\dreamsky-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "f70d845c569873c135bb33caa42ab3a0a71f125ffa13613bd11df3fd7ffc16fb"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "858bd92fcf823a2b84b7d8e67ebc1c4111d5eefaf4393b1f00400a7526f86b9e"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "32498d47e5e93c4ad7f8eac204720c4a7f775709e52db0db122ae44a1e004ee8"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "80a7b93e2a9f0370dc4bd0b448298a99f0ed150b09d142bc0a23a7ba55c53660"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "fdc21ce3a35a7151ef3643f63bbd1b775b70351efd1541ef9d6c48695e2fdbf2"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "5e7c071e58e92f1ec73121dd327a4e288a84ef52af05640fb6b1034b69c5c526"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "5cceb7d160ab80d8b1302ad4870b23cf85b16d21c07c368da7bd67ad76ad8c15"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "af5ff688913d6e2620a258a89519fac8ccd7f89db6c3a929e8592fb7735e1f8f"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "67bd42589a67f279f339dbbda28f23d3c7760d34f1a3687e52c8def3bffba19b"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "c539ed22c885707df56f000ec9e05e3609b6d6955ed825657a4bd91700d16150"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "8e6b38e7e5d5d12566ba43780effe9ebf73140d40dbe722a31b3acab45d73cfb"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "5d6b9961f729524c8845595de3ab045f3f75e867ce1e3a62168e0764a131e502"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "c1d09fe2825f3d64715df951954385d177e0a7485464c02eaf3d2742d37fb0a6"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "688510b631734f249e393b4c45a73f49a3a4ce15b02ce61cf28fc8ae5d415d43"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "e61d7e7084ccf2f7feb5f87b52ce48dd0bf61b2f0a92685a8be63559d4cbac3d"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "a3b71c0ba62c9410b05983bb1d0b85bc3e6475b5483fe28b931336eb36e29504"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "0769f5ea99045470817108969af44b644525dfe6832827698725a8f0dbf426a9"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "8dc44e88270057643a4a8f75dd56dba5e1d3f457408a47a62ff974a1bf36e3af"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "6cee02616289c51491ebecb288373dc5d8a083ba69b5f249189ba61faeed7638"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "12d5cfee8ee6def81cf8d1fb63dad1bc965dc3c0f863401ad91399d3e2e35b5c"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "13c723fffa2c38ce04a3f216636b964cf6a2399a767daa0e6a1259c250402b0c"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "49b01eae54359f1cfed52b9c4939db5f281cf02507b6a40043c9ae196e3ab30e"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "d33bad1ec39f081166d6ed127c6a92bd6d18ccd38216f292e645e03737241379"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "8486a735c8f654d532202166382ab058aaa54dcd1cf2b2661b48288119229230"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "39b9482ce88072d06699ba379951ce166c1aa3e8df578ba8789ccd6711e85576"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "6ac02a91fa6c62ed187bb830918863f32df8946c0ae5465f848b9d0df256358b"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "151b907b440bf24ebd83c2de8012f2dbe00ece6529bbc88aaa4dbc0533a0029b"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "b37c9c263bd0d7b902e4f7ddf839c541ee383692a0f02f3f4c38ca82c6733f06"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "5f33ac765e6a871b67186096786e4ba10d92f123479400cf7c808e19420eec03"
+    },
+    {
+      "path": "dreamsky\\assets\\dreamsky-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "75845b1647b6c595ada4971f418c342de7d5187a261953a598d475b114a8b6a1"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "408e64e9682e1f4f192dbcaf73638706b4c6ac165146c48686bf18f75c824ac8"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "f878a64715c9be08c4ba9758c6b0597921003652e5529f6d36faad6fc6541d35"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "06861e1ac1cc5490e406f5f9158a34b2bdb6c9a2a0ebd1dfb40d3322ac98e5ad"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "ebadf2661e9c239d9b1e6dddc3e4a7ae4d038c79f00f842c7479805504642fb1"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "3a4e68b146018381df40bd3aa187f80cd11c227f79048161df6c0973596d9595"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "a99ff2ee5ba309cdfba8da8f756f48f962c8c41b41ad00843a3aab4962c8db4f"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "9eedb4ae21b87e6111eac05b0e4981ce1b4dacca7a20720b6d7ed7ddce9dce15"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "12b34fcf25a8d6093acb8f674367465043274acb2411f10daa891994d5a67792"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "ac462ff0f9906e343fbe6ad0334320df5a3b9bebb8094feea714f0d132473a8f"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "4b69eac4b2f9529fe7cda84a36006bbcaa6f902c41499f377e18d0b0dddb704b"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "e68d6b9cdc644763710b2cea2f4814df8c2b934b6c1e95ea72da3b2b91324302"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "9fc82f8eefd18c503caf2329bec249b94ce1f1c91fa71cc46f761d45792f667e"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "92a4c78072198dbd8832e852e1f53991716f219d0994458d80449b3be2728e2e"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "ef1a7f603d1c77d0d9772a1086e409acc5062f232747037c5463e91ea269e0ae"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "26e2b33a6df8c01effb05379168493ed09b2c3dc93115375dba14e13dc373b1d"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "82ec4510ee8f3e0498bd49ed655067dda095f496308b99f50bceab59ec06f5ef"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "81a7b0d562b79056f15a3462af2d2f7b693d7dd177b57a2046f632084423ffc8"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "957e38f7adb0cdea29aac2cae6fd1ccd06053d3ebabde3e607fbe4a27d543419"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "31c63f3335853e0abd3eceb3074aee28cc5a34fc3eff76883715c255e473ce71"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0c52b62115f0512201a453ae65f70af007231af81958a230be38c96115b43011"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "5b1fb398724ef6dc747f519fa701136eb35e007b560a7c3bcb75831e45af8a1e"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "18b09dac5848739bc2192fd2d624e57b69c73b66ab9db456c8b0638c4a341218"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "6256a3593cad1905936be31fea571a0865a1b7b6ce10b0d664279f6538499767"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "4e16f7aacc9ff767af67d5054615204883028db8eb91bed4810445770423d29f"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "b23d68661f646691c9164c9caa84a5f06c37f1a935623926cbe7c201fe417dc2"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "27f3b935a15e670a9fcd7bd2da20faf0281337c6f91f2ea7d4db70756d75e79b"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "9aa8db558b98e2e9c2f9e0f554a3b3cc49472fdf60f9a674aeeff1d291effafd"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "0788a652245f1cd8dc00209d89dac99cf03767aa1f28b414aef57de403f3f1bf"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "dde088f0224b49a08783642ef274d5e9aa23dd9fd164515c821d884db3281b4d"
+    },
+    {
+      "path": "living-reef\\assets\\living-reef-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "1102011efe20bdbd8a616f5af491710d42379772dd70743bb63ab3170fb9b836"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "da2b13216a8d1d38eb924d8b7c816a374cc2021215df33438be28b82a932d809"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "990d5822deb95b4e6626d9d89c5b47965b192d2bc9ce0efe6ae0d19ebcdf04e5"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "3ef9887c8744989a6ff2dfea21b385b50d184dd54e693f1a6503fef62f125d4f"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "5b961bc2833a48c431d7e37d072864ed76399c725d4606dd7cb49baaa4495f87"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "4f1b6e50d042534e8800432e9ec1f36e011b52564d96320c77bc819a94ce3b7e"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "56b4c9dd03de02b460b0c760c67cce50d4ddc1a51edba457b89f006e3e68854a"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "f831d11f52abdddf01ab3b54e04677dabaafcdeea23d3ee9182097da85aa5cc5"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "b7dee47ae6f64f8a023007d6b995505db392cc03d6ec8054f33aca4399f37fc2"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "4a5b91fe6891b4c0081707b9c3c1918b52c06487297f722074d6359293eb8f63"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "254147fa524c35406a6dfd21db46fc021566a185c5a1a083d88f7d46673ca91f"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "bc38acec24fcb2961e76e24d4859fa4a2a5712dcb7e62eb89c84df324db89164"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "1f99e81634968ec206f5d0d65bdb18d1de4d9f04246e4d4a624ce7c3d33abcee"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "31041d480d3608bfcc0af8d95fcaff2aca4b85f0779a150798b490c5460cb0ce"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "72c1a3c61b648eb00371ec2bfbc5b9b9ecc1a00798ec77297dfb110aab77788e"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "e5900532b76b1818e16902f17bd7bf4f22b5d9d07b4e4087b484f6a8decbd5d9"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "ebb05bb1611b2fc6c13db3fbbb6d691b29aba3797e8dd68575192ea90b2bcd1e"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "b6e6a298d5df7436942cea9eff76d0b4a674314fe624ada1cfb2de8be9918316"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "508b5974bb3262cf1c7334cfcebfd8701ccf85873831609aaac03a3b326236c1"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "2beae630e0364138d1c5ce0504ef4689ebec743db82ed1f922a4317c1f859b36"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "885eaab37f54b467d79a71568c1affe9e17aeb61df357b05266be0fde9bb9640"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "30ca163e32bc979fd41ea314d4bc0c15c1a13abd75c487e9acfc956487ad5fa9"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d3580f7e93521d3957d0cf78e773dc6d30b6aacc703f61027e245d6c8c1619b3"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "236bb05144ad01b8baf833d4326882a48e540faa13624a6ea6bc07ba42ca9bc8"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "38e327d1e716ef1377ecb89641ae897d55ca394423dae9c69f6c6c958d33665c"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "f9a62d991fd9560aa75a970bfc349699d2e18620867e7b566d850ab2c48a9be6"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "56c5db7fee5f279fd6bbae427a329dacd0b4082a6663298806267852c7a0589d"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "9697d410018cc9ea2346e598543877000c111e7b2e0b9c4b16e5f8e6ae65af29"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "dd14910566d0666c086928255b28b47b40ecafb70f07784e250ba8696f1b08ea"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "c450671a255e61c5709bd19dd779808d9e416647a001310bc07cb500aa1cebdf"
+    },
+    {
+      "path": "impossible-fold\\assets\\impossible-fold-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "6de06c0822545507bb0a1a8917baf397a242e8268d8b4bb0ac9c0c76e78d1a8f"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-font.png",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "b730f418090c80b8a8740e33760955939061927c2a64e5d91d3c0036c82586f8"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-font.jpg",
+      "size": [
+        234,
+        36
+      ],
+      "sha256": "f7339d8e410bcbf3d3395d0a83b79d4ce931b3260bc5e70c68e2313d7314f9fb"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-weather.png",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "75ec6b0c53ca3b774331d514445b7ecbb2d3cb90a590315949b314ba2442ae79"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-weather.jpg",
+      "size": [
+        256,
+        22
+      ],
+      "sha256": "a5a0fb7160e4d62d3d911dabf87722f280981034308f33a07cd8bc8ac5da8890"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-moon.png",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "e8eeb547605971f362831d81c075c9728b0bb568d9646c8169d579a4548016b9"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-moon.jpg",
+      "size": [
+        112,
+        14
+      ],
+      "sha256": "3c23171daa6f2f2a0a7d09855989f26cacbc1d26fa05301f0f0c5b830c0f83d6"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-trend.png",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "9f926dbe23a7604f9bd53dcbea70dde573a71abd6e125060a80772f8441d46a8"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-trend.jpg",
+      "size": [
+        60,
+        14
+      ],
+      "sha256": "e15fe65b7397687420352df2bdf26b6c7e2e51464d92fb4383ebc67db43f9361"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-dot.png",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "2c157847d43738eff3944ebfd305d444c29ccfc3ef20fdaa900a1e9f0559aca0"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-dot.jpg",
+      "size": [
+        4,
+        4
+      ],
+      "sha256": "36e454e2bf8e3eadcbd1770d78dabcd28780c8438b049107deacd4cbb12c1127"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-ampm.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "166aa31a43dd8ed2226c4f7de4d29d8052b8005437439298692aa4115ff73518"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-ampm.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "a746048a6a387268db7db64cdae1aba423c211e5ddf63767f17a61d2337e1362"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-ampmtext.png",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "94c28033068401f7036aa020cde5370a60ae2e4a12f3f499c365102aade19710"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-ampmtext.jpg",
+      "size": [
+        20,
+        24
+      ],
+      "sha256": "219f83da9d3cb72ac66d2354d4bea16dc4ddfff3d43e773ee74a165c2ba6191d"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-units.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "164d2bed7015713b67411bea8a9045526ae28182389011102c1b8f84de6435c7"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-units.jpg",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "8af51eecabe763b08c18a9b26f95f5c1f47b60772339a2aa2e02fb32729f9fac"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-wifi-off.png",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "051a54e15cb2f337a15f0aab818c2ec493af42ae0c84350ff3fdb480870e15a6"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-wifi-off.jpg",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "57d660621cf07bfdfce87df215e4cca36cb97f1e2a12e5b4808b7d9f903ef057"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c82b203f3fff2de8d07a47697c92557beeb71a8d880b0342cea6546b42839952"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-settings.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "7ea7826710292bfe2f54843b1bd5effdb6f9145fe9fd9702cf3459fae52c0bd4"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-grid.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c42bc1f78085ec4fe70c07b2a1f2086e94ed3dc441778979c39eaef56534955a"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-grid.jpg",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "31540157954c0937c92749fd4df9a8ef8db6e2d93c8407dc025334a89b4bcdc4"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-graph.png",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "fae6297e1090c995bfa2759c4c1d75aa788ff0f474e38c9740f29f8552172607"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-graph.jpg",
+      "size": [
+        180,
+        80
+      ],
+      "sha256": "ae09e9405e0e96bc3161a9b1156c9867149c4f98da8f5a37efcd0e0ee8c22819"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-glucose.png",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "e2957848d9de1c7544bf0a80ee6161d4935529a98dd4130e4c98492bcbb40f90"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-glucose.jpg",
+      "size": [
+        56,
+        20
+      ],
+      "sha256": "5414665e52b45cd4a1d082494c3d6c6f896b84aeab78d21cfadaf3a53d1543e7"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-snow.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "68db86f4653cffd17e37744e52754e15bb611910734d0b71c50b1337006aa284"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-snow.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "b4403463f92ba39db390f5edb90aa6d76e966934ccd5d810477d7c90a83082d9"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-wind.png",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "71e4cf2b6efaf3880c128ff0dad59cec63f177cbc20b6e06ebcc41a32c9e2cfe"
+    },
+    {
+      "path": "solstice-workshop\\assets\\solstice-workshop-wind.jpg",
+      "size": [
+        32,
+        22
+      ],
+      "sha256": "219f6f1a080f02b2531aaf0a82eea77dc400c599833f935458917b91f6ee079d"
+    }
+  ],
+  "native_scenes_checked": 12,
+  "weather_order": [
+    "clear",
+    "few-clouds",
+    "scattered",
+    "overcast",
+    "rain",
+    "thunder",
+    "snow",
+    "fog"
+  ]
+}

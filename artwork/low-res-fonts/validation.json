@@ -1,0 +1,68 @@
+{
+  "split-flap": {
+    "size": [
+      234,
+      36
+    ],
+    "cell": [
+      18,
+      36
+    ],
+    "sha256": "87af2cabea75efacc20d8be97c92f661d789d31147ced2dbf918fcf6b364db36"
+  },
+  "alien-archaeology": {
+    "size": [
+      234,
+      36
+    ],
+    "cell": [
+      18,
+      36
+    ],
+    "sha256": "67774cfc7078435f5baa3bcc7730446be90bd2845e3808649721ab735dce9c0a"
+  },
+  "liquid-metal": {
+    "size": [
+      234,
+      36
+    ],
+    "cell": [
+      18,
+      36
+    ],
+    "sha256": "6e3e3316a7cb49db31243b0d9bb39719176a5570b0e77f9a59a33ec9030a3b1a"
+  },
+  "paper-cut": {
+    "size": [
+      234,
+      36
+    ],
+    "cell": [
+      18,
+      36
+    ],
+    "sha256": "d55ad2e65abe10c4d31d5cdf1430eeace1d8a385e082e821c3265a0bac841fd5"
+  },
+  "neon-diner": {
+    "size": [
+      234,
+      36
+    ],
+    "cell": [
+      18,
+      36
+    ],
+    "sha256": "03b35ec80880799adc8f1e8428a2cc4e73446ee101e495eeb729f78623c1e44f"
+  },
+  "tiny-machines": {
+    "size": [
+      234,
+      36
+    ],
+    "cell": [
+      18,
+      36
+    ],
+    "sha256": "b0e20861fb6eb42939fe98ee04eb0062a0b825cb500ae98a542c09ff48346d39"
+  }
+}

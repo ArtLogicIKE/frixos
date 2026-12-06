@@ -1,0 +1,84 @@
+{
+  "sizes": {
+    "font": [
+      234,
+      36
+    ],
+    "weather": [
+      256,
+      22
+    ],
+    "moon": [
+      112,
+      14
+    ],
+    "trend": [
+      60,
+      14
+    ],
+    "ampm": [
+      20,
+      24
+    ],
+    "ampmtext": [
+      20,
+      24
+    ],
+    "dot": [
+      4,
+      4
+    ],
+    "units": [
+      24,
+      24
+    ],
+    "wifi-off": [
+      20,
+      20
+    ],
+    "settings": [
+      32,
+      32
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "glucose": [
+      56,
+      20
+    ],
+    "graph": [
+      180,
+      80
+    ]
+  },
+  "sha256": {
+    "flapi-font.png": "670a041defab2578f668b497c075d16fa116f9495a3d4badc6fcb1ae8a1b647a",
+    "flapi-font.jpg": "fbb433a81481f7bc6ab9f5886d3563abab7157fa4b232685bde3d6acfbef99c2",
+    "flapi-weather.png": "716af2461a3dddfa0460325ebc8323425141069dbaa6c232480563d0edf9675b",
+    "flapi-weather.jpg": "775ad963c5c8afe7617fcaec12b0452d861c0e0b93c77d3374167cc49cccac07",
+    "flapi-trend.png": "8efdd8d5544a543d61bc415331390ecb1240ef452d57b1d78c1340154a99fa96",
+    "flapi-trend.jpg": "81e38a4f8a04fe64cad8663fe95b47969996f7f8bb09eb298a0607ce7e293cd3",
+    "flapi-moon.png": "eac42af8ceb171f212f368fb29d3523dd0898c4e460258984c438359eed2a43e",
+    "flapi-moon.jpg": "a38789e5233ecffc9bd352db6462d91fe5d478f23a1b53e706f7b892ef41f5b9",
+    "flapi-dot.png": "b176af56b65ec299282ca98017e37d0a7336527dbac0f65c2c97538119596c7d",
+    "flapi-dot.jpg": "43aa1fe2bdabc6ae7fe738b233397e3a2e1c069cf84f3a454966be0f4146db5e",
+    "flapi-ampm.png": "f2ed1523040964cd2b115c4760acdba583ff6e9bd98f093f17c4dfba0c2454fd",
+    "flapi-ampm.jpg": "0879baa8cd7ed2ff98424c2d41d9fd02623c573f250d547cf1d6dc8cd765de62",
+    "flapi-ampmtext.png": "4077429adce98591fdaccdba0766333e00e3230e65e1bd22f9f40d11f9998ccb",
+    "flapi-ampmtext.jpg": "8fe42b15ea1699f70f5e60346d92cf12006e146de332ce46a04078833807872f",
+    "flapi-units.png": "50d4209eb1aff6954d620a06682a8b37cd41f664745a5ca23edee4408219b69c",
+    "flapi-units.jpg": "62c39fa31da660b270154364fe052f7b712bcd6ffdba91ece440c9672ef36b19",
+    "flapi-wifi-off.png": "5537f1633265904195520c6c782895b8503ba95f4737d08bb4842bcb85e31f1e",
+    "flapi-wifi-off.jpg": "6fd7607203406bac7cf8f8a7cad44a6b99c80593582160fc41f11ac508208ddd",
+    "flapi-settings.png": "dd61723601882470d9ad9ca5a9741c141bbe5cc125790e9bc16644b8b5cd6fb6",
+    "flapi-settings.jpg": "29e2b83a726c66450bee7179b64941c7daadc19641cf86ed8edf10a5bbdf3d59",
+    "flapi-grid.png": "40ddd960810acca7e8a2f9b865f393e5776a35f830e23e016547d58171250eda",
+    "flapi-grid.jpg": "639d22ceea0adef41c4695cf0a162ef1d75bf40f1281ac376634a0da3b7d4d0d",
+    "flapi-glucose.png": "75c577dbd7eb574efcc50f3355db7a232077c11ac3f837b629d719dfb48b1405",
+    "flapi-glucose.jpg": "4fd61d24ad80bf3f4991e7ff5fc07b8d24670cf77cdad9005c77efa07f3a84a7",
+    "flapi-graph.png": "a774d73223f62db9a7b5d393dfc250a75cf7ae8c9688ca9211c5361bbe3d0e44",
+    "flapi-graph.jpg": "5295f45774c797cccfcb3a84a424865c487c9d6a28679871ad06259c76e19f89"
+  }
+}
