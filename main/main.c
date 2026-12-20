@@ -332,7 +332,7 @@ int            display_schedule_count = 0;
 display_slot_t display_schedule_aux[MAX_DISPLAY_SLOTS];
 int            display_schedule_aux_count = 0;
 char eeprom_libre_patient_id[64] = {0};
-char eeprom_libre_token[512] = {0};
+char eeprom_libre_token[1024] = {0}; // LibreLinkUp tokens reached 520 chars in Dec 2026
 char libre_account_id[64] = {0};
 char eeprom_libre_region_url[128] = {0};
 char eeprom_ns_url[101] = {0}; // Nightscout URL (max 100 chars), NVS key ns_url
@@ -367,7 +367,7 @@ double weather_temp, weather_humidity;
 // Met.no extended weather fields. All in metric base units; the display layer
 // converts to imperial when eeprom_fahrenheit is set.
 double weather_wind_speed_mps = 0.0;       // m/s, from instant.details.wind_speed
-double weather_gust_mps = 0.0;             // m/s, from instant.details.wind_speed_of_gust (0 if absent)
+double weather_gust_mps = -1.0;            // m/s, from instant.details.wind_speed_of_gust (-1 if absent)
 int    weather_wind_dir_deg = 0;           // degrees, from instant.details.wind_from_direction
 double weather_precip_mm = 0.0;            // mm, next_1_hours.details.precipitation_amount
 double weather_precip_prob = 0.0;          // %, next_1_hours.details.probability_of_precipitation (0 if absent)

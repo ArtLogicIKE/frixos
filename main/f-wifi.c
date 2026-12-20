@@ -1608,7 +1608,7 @@ static void metno_apply_entry_weather(const char *entry, const char *time_str)
     if (strcmp(val, "-") != 0) weather_wind_speed_mps = strtod(val, NULL);
 
     get_value_from_JSON_string(entry, "wind_speed_of_gust", val, sizeof(val), NULL);
-    weather_gust_mps = (strcmp(val, "-") != 0) ? strtod(val, NULL) : 0.0;
+    weather_gust_mps = (strcmp(val, "-") != 0) ? strtod(val, NULL) : -1.0; // met.no has gusts only for the Nordics
 
     get_value_from_JSON_string(entry, "wind_from_direction", val, sizeof(val), NULL);
     if (strcmp(val, "-") != 0)

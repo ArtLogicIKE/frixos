@@ -528,7 +528,7 @@ static bool freestyle_region_valid(const char *region)
 // Sets authorization and account-id; required on every call, including the graph request.
 static void freestyle_set_auth_headers(void)
 {
-    char auth_header[512 + 7 + 1]; // "Bearer " (7) + token (512) + NUL
+    static char auth_header[7 + sizeof(eeprom_libre_token)]; // "Bearer " + token + NUL; static: too big for the stack, calls are serialised by the SSL lock
     snprintf(auth_header, sizeof(auth_header), "Bearer %s", eeprom_libre_token);
     esp_http_client_set_header(freestyle_client, "authorization", auth_header);
     char id_hash[65];
@@ -677,7 +677,7 @@ bool init_freestyle_client(void)
         .is_async = false,
         .buffer_size = 2048,
         // TX must hold one header. "authorization: Bearer " plus
-        // eeprom_libre_token[512] is ~540 bytes, so 512 drops the Bearer line.
+        // eeprom_libre_token[1024] is ~1050 bytes, so 1024 would drop the Bearer line.
         .buffer_size_tx = 2048,
         .crt_bundle_attach = custom_crt_bundle_attach,
         .transport_type = HTTP_TRANSPORT_OVER_SSL,
@@ -994,8 +994,8 @@ static bool fetch_patient_id(void)
     esp_http_client_set_url(freestyle_client, connections_url);
     esp_http_client_set_method(freestyle_client, HTTP_METHOD_GET);
 
-    // Use local buffer for auth header (Bearer token can be up to 512 bytes + "Bearer " prefix)
-    char auth_header[512 + 7 + 1]; // "Bearer " (7) + token (512) + null terminator (1)
+    // "Bearer " + token + NUL; static: too big for the stack, calls are serialised by the SSL lock
+    static char auth_header[7 + sizeof(eeprom_libre_token)];
     snprintf(auth_header, sizeof(auth_header), "Bearer %s", eeprom_libre_token);
     esp_http_client_set_header(freestyle_client, "authorization", auth_header);
     char id_hash[65];

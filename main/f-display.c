@@ -4381,7 +4381,7 @@ bool token_numeric_value(const char *tok, float *out)
       case 8: v = eeprom_fahrenheit ? (weather_high * 9.0 / 5.0) + 32 : weather_high; break;        // [high]
       case 9: v = eeprom_fahrenheit ? (weather_low * 9.0 / 5.0) + 32 : weather_low; break;          // [low]
       case 12: v = weather_wind_speed_mps; break;                                                   // [wind]
-      case 13: v = weather_gust_mps; break;                                                         // [gust]
+      case 13: if (weather_gust_mps < 0) return false; v = weather_gust_mps; break;                // [gust], none outside the Nordics
       case 14: v = weather_precip_mm; break;                                                        // [precip]
       case 15: v = weather_uv; break;                                                               // [uv]
       case 16: v = weather_pressure_hpa; break;                                                     // [pressure]
@@ -4838,7 +4838,12 @@ void replace_placeholders(const char *input, char *output, size_t output_size)
             {
               static const char *cardinals[] = {"N","NE","E","SE","S","SW","W","NW"};
               const char *dir = cardinals[((weather_wind_dir_deg + 22) / 45) & 7];
-              if (eeprom_fahrenheit)
+              if (weather_gust_mps < 0)
+              {
+                // met.no gives no gust for this location
+                strlcpy(replacement, "-", sizeof(replacement));
+              }
+              else if (eeprom_fahrenheit)
               {
                 snprintf(replacement, sizeof(replacement), "%.1f mph %s",
                          weather_gust_mps * 2.236936, dir);
