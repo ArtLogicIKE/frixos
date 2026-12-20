@@ -209,7 +209,7 @@ void parse_display_schedule_aux(const char *json);
 void migrate_schedule_from_legacy(void);
 
 extern char eeprom_libre_patient_id[64];
-extern char eeprom_libre_token[512];
+extern char eeprom_libre_token[1024];
 extern char libre_account_id[64];
 extern char eeprom_libre_region_url[128];
 extern char eeprom_ns_url[101];  // Nightscout URL (max 100 chars), NVS key ns_url

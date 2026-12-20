@@ -332,7 +332,7 @@ int            display_schedule_count = 0;
 display_slot_t display_schedule_aux[MAX_DISPLAY_SLOTS];
 int            display_schedule_aux_count = 0;
 char eeprom_libre_patient_id[64] = {0};
-char eeprom_libre_token[512] = {0};
+char eeprom_libre_token[1024] = {0}; // LibreLinkUp tokens reached 520 chars in Dec 2026
 char libre_account_id[64] = {0};
 char eeprom_libre_region_url[128] = {0};
 char eeprom_ns_url[101] = {0}; // Nightscout URL (max 100 chars), NVS key ns_url
